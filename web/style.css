@@ -302,6 +302,70 @@ summary {
   font-weight: 600;
 }
 
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
+  gap: 13px;
+  margin-block: 21px 13px;
+}
+.fields label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+input,
+select {
+  font: 500 1.0625rem var(--body);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid #a9bd92;
+  border-radius: 10px;
+  min-height: 44px;
+  width: 100%;
+  padding-inline: 12px;
+}
+input:invalid {
+  border-color: #b3261e;
+}
+.log {
+  margin: 13px 0 0;
+  padding-left: 1.3em;
+}
+.log:empty,
+.result:empty {
+  display: none;
+}
+.log li {
+  margin-bottom: 5px;
+}
+.try > .result {
+  background: var(--primary);
+  border-radius: 13px;
+  padding: 21px;
+  font: 600 1.2rem/1.4 var(--display);
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 21px;
+  margin: 21px 0 0;
+}
+.numbers dt {
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.numbers dd {
+  margin: 0;
+  font: 650 1.7rem/1.2 var(--display);
+  color: var(--text);
+}
+.card > p,
+.card > .scroll {
+  margin-top: 13px;
+}
+
 .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -323,6 +387,8 @@ summary {
   margin-top: 8px;
 }
 
+.try > p,
+#plan > p,
 .why p,
 .second p,
 .limits ul {
@@ -376,6 +442,10 @@ footer p + p {
 }
 
 @media (max-width: 720px) {
+  .numbers {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: end;
+  }
   .check,
   .steps {
     grid-template-columns: 1fr;

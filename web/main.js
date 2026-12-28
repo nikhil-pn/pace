@@ -1,8 +1,10 @@
 import { computeRound } from "../lib/compute.mjs";
 import { DATASETS, parseRounds } from "../lib/datasets.mjs";
 import { drawChart } from "./chart.js";
+import { byId, cents, element, fillTable, link, money, monthName, tokens } from "./page.js";
+import { showPlanner } from "./plan.js";
+import { enableRun, showLive } from "./try.js";
 
-const EXPLORER = "https://stellar.expert/explorer/testnet";
 const GOODS = {
   BREAD: "Bread, kg",
   FLOUR: "Wheat flour, kg",
@@ -20,50 +22,6 @@ const WHY = {
   ceiling: "held at the ceiling",
   "feed refused": "repeats the last amount, because the feed refused this month",
 };
-
-const byId = (id) => document.getElementById(id);
-const money = (value) =>
-  value.toLocaleString("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const cents = (value) => money(Number(value) / 100);
-const tokens = (value) => Number(value) / 1e7;
-const monthName = (date, month = "long") =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString("en", {
-    month,
-    year: "numeric",
-    timeZone: "UTC",
-  });
-
-function element(tag, text, attributes = {}) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
-  return node;
-}
-const link = (text, kind, id) =>
-  element("a", text, {
-    href: `${EXPLORER}/${kind}/${id}`,
-    target: "_blank",
-    rel: "noopener",
-  });
-
-/** Fills a table. Each row is a list of texts or nodes; the first is its header. */
-function fillTable(table, headings, rows, refused = () => false) {
-  const head = element("thead");
-  head.append(element("tr"));
-  headings.forEach((h) => head.firstChild.append(element("th", h, { scope: "col" })));
-  const body = element("tbody");
-  rows.forEach((cells, i) => {
-    const row = element("tr");
-    if (refused(i)) row.className = "refused";
-    cells.forEach((cell, column) => {
-      const box = column ? element("td") : element("th", undefined, { scope: "row" });
-      box.append(cell);
-      row.append(box);
-    });
-    body.append(row);
-  });
-  table.replaceChildren(head, body);
-}
 
 async function load(name) {
   const dataset = DATASETS[name];
@@ -228,8 +186,24 @@ function enableCheck(replays) {
   });
 }
 
+/** Runs `action` once, when `node` comes close to the screen. */
+function whenNear(node, action) {
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      action();
+    },
+    { rootMargin: "400px" },
+  );
+  observer.observe(node);
+}
+
 const ukraine = await load("ukraine");
 showUkraine(ukraine);
+showPlanner(ukraine);
 const kochi = await load("kochi");
 showKochi(kochi);
 enableCheck([ukraine, kochi]);
+enableRun(ukraine.record.stipend.id);
+whenNear(byId("try"), showLive);

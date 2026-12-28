@@ -12,7 +12,7 @@ mkdirSync("dist/fonts", { recursive: true });
 for (const path of ["data/ukraine.csv", "data/kochi.csv", "wasm"]) {
   cpSync(path, `dist/${path}`, { recursive: true });
 }
-for (const name of ["ukraine", "kochi"]) {
+for (const name of ["ukraine", "kochi", "live"]) {
   cpSync(`deployments/${name}.json`, `dist/deployments/${name}.json`);
 }
 for (const file of ["index.html", "style.css", "icon.svg"]) {

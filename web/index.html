@@ -19,7 +19,8 @@
         <img src="icon.svg" alt="" width="28" height="28" />Pace
       </a>
       <nav>
-        <a href="#check">Check it</a>
+        <a href="#try">Try it</a>
+        <a href="#plan">Plan</a>
         <a href="#how">How it works</a>
         <a href="https://github.com/nikhil-pn/pace">Code</a>
       </nav>
@@ -60,6 +61,69 @@
           <summary>All months as a table</summary>
           <div class="scroll"><table id="all-months"></table></div>
         </details>
+      </section>
+
+      <section id="try" class="try">
+        <h2>Run a real payday now</h2>
+        <p>
+          The same contract follows any standard Stellar price feed. Here it reads live
+          exchange rates from Reflector, a public oracle. Agree a payment in one currency,
+          pay it in dollars, and the amount keeps up.
+        </p>
+        <form id="run-form" class="fields">
+          <label
+            >Agreed in
+            <select id="run-currency"></select
+          ></label>
+          <label
+            >Payment, in test dollars
+            <input id="run-amount" type="number" min="1" max="1000" value="100" required />
+          </label>
+          <button id="run-button" class="primary" type="submit">Create and pay</button>
+        </form>
+        <p class="muted small">
+          Creates throwaway testnet accounts in your browser, so you need no wallet. Test
+          lumens stand in for dollars. Takes about a minute.
+        </p>
+        <ol id="run-steps" class="log" aria-live="polite"></ol>
+        <p id="run-result" class="result" role="status"></p>
+
+        <div class="card">
+          <h3>Running since 28 December: a wage agreed in euros</h3>
+          <p id="live-summary">Reading the contract…</p>
+          <div class="scroll"><table id="live-table"></table></div>
+        </div>
+      </section>
+
+      <section id="plan">
+        <h2>Plan a budget before you promise anything</h2>
+        <p>
+          Change the rules and see what the same 34 months would have cost. This uses the
+          contract's arithmetic on the real prices.
+        </p>
+        <form id="plan-form" class="fields">
+          <label
+            >People <input name="people" type="number" min="1" max="100" value="100"
+          /></label>
+          <label
+            >Start amount <input name="base" type="number" min="1" value="3600"
+          /></label>
+          <label>Floor <input name="floor" type="number" min="1" value="3600" /></label>
+          <label>Ceiling <input name="ceiling" type="number" min="1" value="5400" /></label>
+          <label
+            >Most change a month, %
+            <input name="step" type="number" min="0" max="100" value="5"
+          /></label>
+          <label
+            >Sources may differ by, %
+            <input name="spread" type="number" min="1" max="100" value="25"
+          /></label>
+        </form>
+        <dl id="plan-numbers" class="numbers"></dl>
+        <div class="card">
+          <h3>Payment to one person, in hryvnia</h3>
+          <div id="plan-chart" class="chart"></div>
+        </div>
       </section>
 
       <section id="check" class="check">

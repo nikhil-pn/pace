@@ -1,0 +1,413 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* One hue (89) and the Fibonacci steps 5, 8, 21, 34, 55, 89. */
+:root {
+  --primary: #a7e366;
+  --text: #31570a;
+  --ink: #1f3607;
+  --muted: #5b6f45;
+  --background: #f9fff2;
+  --surface: #ffffff;
+  --line: #dfebd0;
+  --accent: #6675e3;
+  --series: #4d8a10;
+  --gap: 21px;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Hanken Grotesk", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--body);
+}
+a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  color: var(--text);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+.top,
+main,
+footer {
+  width: min(1080px, 100% - 34px);
+  margin-inline: auto;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 21px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 700 1.35rem var(--display);
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 21px;
+}
+nav a {
+  text-decoration: none;
+  font-weight: 550;
+  padding-block: 8px;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+
+section {
+  padding-block: clamp(26px, 4vw, 44px);
+}
+.intro {
+  padding-block: clamp(21px, 5vw, 55px) 34px;
+}
+.lead {
+  margin-top: 21px;
+  font-size: 1.25rem;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 0.94rem;
+}
+
+.story {
+  background: var(--surface);
+  border-radius: 21px;
+  padding: clamp(18px, 3vw, 34px);
+}
+.chart-head h2 {
+  font-size: 1.3rem;
+}
+.chart-head p {
+  margin-top: 8px;
+}
+.chart {
+  position: relative;
+  margin-block: 13px 8px;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+.chart text {
+  font: 500 13px var(--body);
+  fill: var(--muted);
+  stroke: var(--surface);
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+.chart text.strong {
+  font-weight: 700;
+  fill: var(--ink);
+}
+.tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  visibility: hidden;
+}
+.tooltip strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.month {
+  margin-top: 21px;
+  border-top: 1px solid var(--line);
+  padding-top: 21px;
+}
+.month-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.month-head h3 {
+  min-width: 9.5em;
+  text-align: center;
+}
+.month > p {
+  margin-block: 13px;
+}
+button {
+  font: 600 1rem var(--body);
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  transition:
+    transform 120ms ease-out,
+    background-color 120ms;
+}
+@media (hover: hover) {
+  button:hover {
+    background: var(--line);
+  }
+}
+button:active {
+  transform: scale(0.97);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #000;
+  padding-inline: 24px;
+}
+@media (hover: hover) {
+  .primary:hover {
+    background: #7f8cea;
+  }
+}
+
+.scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.97rem;
+}
+th,
+td {
+  text-align: right;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+td {
+  font-variant-numeric: tabular-nums;
+}
+th {
+  font-weight: 600;
+  color: var(--muted);
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+tbody th {
+  color: var(--ink);
+}
+tr.refused {
+  background: #fff3df;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 21px;
+  margin-top: 13px;
+  font-size: 0.94rem;
+}
+.links span {
+  color: var(--muted);
+}
+.links a {
+  padding-block: 5px;
+}
+details {
+  margin-top: 21px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+  padding-block: 8px;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 34px;
+  align-items: center;
+}
+.check p {
+  margin-top: 13px;
+}
+#check-result {
+  min-height: 3.2em;
+  font-weight: 600;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
+  margin: 21px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  border-top: 5px solid var(--primary);
+  padding-top: 13px;
+}
+.steps h3::before {
+  content: counter(step) ". ";
+}
+.steps p {
+  margin-top: 8px;
+}
+
+.why p,
+.second p,
+.limits ul {
+  margin-top: 13px;
+}
+blockquote {
+  margin: 21px 0;
+  padding: 21px;
+  background: var(--primary);
+  border-radius: 13px;
+  max-width: 720px;
+}
+blockquote p {
+  font: 600 1.35rem/1.35 var(--display);
+  color: var(--ink);
+  margin: 0;
+}
+cite {
+  display: block;
+  margin-top: 13px;
+  font-style: normal;
+  font-size: 0.94rem;
+}
+cite a {
+  color: var(--ink);
+}
+.card {
+  background: var(--surface);
+  border-radius: 21px;
+  padding: clamp(18px, 3vw, 34px);
+  margin-top: 21px;
+}
+.card h3 {
+  font-size: 1.1rem;
+}
+.limits ul {
+  padding-left: 1.2em;
+  max-width: 68ch;
+}
+.limits li {
+  margin-bottom: 8px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 34px 55px;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+footer p + p {
+  margin-top: 8px;
+}
+
+@media (max-width: 720px) {
+  .check,
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 21px;
+  }
+  nav {
+    gap: 16px;
+    font-size: 0.97rem;
+  }
+  .month-head {
+    justify-content: space-between;
+  }
+  .month-head h3 {
+    min-width: 0;
+  }
+  #month-prices {
+    font-size: 0.84rem;
+  }
+  #month-prices th,
+  #month-prices td {
+    padding: 8px 0 8px 7px;
+  }
+  #month-prices th:first-child {
+    padding-left: 0;
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  button {
+    transition: none;
+  }
+}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pace: a cash stipend that keeps up with food prices</title>
+    <meta
+      name="description"
+      content="Two Stellar contracts that let a cash stipend follow the price of food, replayed on 34 real months of prices from Ukraine."
+    />
+    <meta name="theme-color" content="#F9FFF2" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#top" aria-label="Pace, back to top">
+        <img src="icon.svg" alt="" width="28" height="28" />Pace
+      </a>
+      <nav>
+        <a href="#check">Check it</a>
+        <a href="#how">How it works</a>
+        <a href="https://github.com/nikhil-pn/pace">Code</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <h1>A cash stipend that keeps up with food prices</h1>
+        <p class="lead">
+          Pace pays more when a basket of food costs more, inside limits the funder sets in
+          advance. When price sources disagree, it repeats the last amount and says why.
+        </p>
+      </section>
+
+      <section class="story" aria-labelledby="chart-title">
+        <div class="chart-head">
+          <h2 id="chart-title">What one person receives each month, in test hryvnia</h2>
+          <p id="chart-summary" class="muted"></p>
+        </div>
+        <div id="chart" class="chart"></div>
+        <p class="muted small">
+          Real monthly prices from Kyiv, Lviv and Odesa, January 2024 to October 2026,
+          replayed on Stellar testnet. Select a month to see its prices and transactions.
+        </p>
+
+        <div class="month" aria-live="polite">
+          <div class="month-head">
+            <button id="previous" type="button" aria-label="Previous month">&larr;</button>
+            <h3 id="month-name"></h3>
+            <button id="next" type="button" aria-label="Next month">&rarr;</button>
+          </div>
+          <p id="month-verdict"></p>
+          <div class="scroll"><table id="month-prices"></table></div>
+          <div id="month-links" class="links"></div>
+        </div>
+
+        <details>
+          <summary>All months as a table</summary>
+          <div class="scroll"><table id="all-months"></table></div>
+        </details>
+      </section>
+
+      <section id="check" class="check">
+        <div>
+          <h2>Check it without trusting this page</h2>
+          <p>
+            Your browser reads both contracts from the network, recomputes every median and
+            every payout from the public price file, and compares. It also checks that the
+            deployed code is the code in the repository.
+          </p>
+        </div>
+        <div>
+          <button id="run-check" class="primary" type="button">
+            Compare with the chain
+          </button>
+          <p id="check-result" role="status"></p>
+        </div>
+      </section>
+
+      <section id="how">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Reporters post prices</h3>
+            <p>
+              Three named accounts each post what every item costs in their city. An answer
+              cannot be changed.
+            </p>
+          </li>
+          <li>
+            <h3>The feed decides</h3>
+            <p>
+              Each item gets the median. If a source is missing, out of date, or more than
+              25% away from the others, the item is refused and the basket gets no price
+              that round.
+            </p>
+          </li>
+          <li>
+            <h3>The stipend follows</h3>
+            <p>
+              Everyone gets the base amount times the basket now, divided by the basket at
+              the start. It moves at most 5% a month and stays between the floor and the
+              ceiling.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="why">
+        <h2>Why it is needed</h2>
+        <p>
+          Aid agencies already collect prices from several sellers and take medians. The
+          step that lags is changing the amount people receive. The 2025 global guidance on
+          market monitoring says these revisions tend to
+        </p>
+        <blockquote>
+          <p>
+            be delayed or approached with reluctance rather than becoming a regular and
+            expected component of the response.
+          </p>
+          <cite
+            ><a
+              href="https://marketsincrises.net/wp-content/uploads/2025/08/REACH-Joint-Market-Monitoring-Initiative-JMMI-Guidance-Document-V1-2025.pdf"
+              >REACH, Joint Market Monitoring Initiative guidance, 2025</a
+            ></cite
+          >
+        </blockquote>
+        <p>
+          Pace makes the revision part of the payment. The funder agrees to the rule and its
+          limits once, and locks enough to cover the worst case.
+        </p>
+      </section>
+
+      <section class="second" aria-labelledby="kochi-title">
+        <h2 id="kochi-title">The same feed on shop prices from India</h2>
+        <p>
+          We logged three grocery apps in Kochi for 17 weeks. Chicken barely moved. In the
+          last week one app had shown no price for two days, so the feed called it stale and
+          refused the round.
+        </p>
+        <div class="card">
+          <h3>Median price of a kilogram of chicken, in rupees</h3>
+          <div id="kochi" class="chart"></div>
+        </div>
+      </section>
+
+      <section class="limits">
+        <h2>What is real and what is not yet</h2>
+        <ul>
+          <li>
+            Prices are real. The three reporters are test accounts we run, replaying
+            published numbers.
+          </li>
+          <li>
+            Money is a worthless test token on Stellar testnet. No real programme uses Pace.
+          </li>
+          <li>The basket is an example, not an official one.</li>
+          <li>
+            Reporters are fixed when a feed is deployed. Two dishonest ones out of three
+            could move a median within the 25% limit.
+          </li>
+          <li>The contracts have tests but no outside audit.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Ukraine prices:
+        <a href="https://data.humdata.org/dataset/wfp-food-prices-for-ukraine"
+          >World Food Programme, via HDX</a
+        >
+        (CC BY-IGO), cut to eight items and three cities. Kochi prices: our own log.
+      </p>
+      <p id="contracts"></p>
+    </footer>
+    <noscript
+      >This page draws its charts with JavaScript. The data is in the repository.</noscript
+    >
+  </body>
+</html>

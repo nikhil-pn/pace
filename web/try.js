@@ -56,6 +56,10 @@ async function run({ stipend, symbol, name, amount, step }) {
   const units = (value) => BigInt(Math.round(value * 1e7));
 
   const latest = await live.latestRate(symbol, feedWasm);
+  const hours = latest && (await live.hoursBack(symbol, latest.timestamp, feedWasm));
+  if (!hours) {
+    throw new Error("Reflector has no recent prices for this one. Try another currency.");
+  }
   step(`Reflector's newest price: ${time(latest.timestamp)} UTC`);
   const funder = await chain.fundedAccount();
   const person = chain.newKeypair();
@@ -63,8 +67,8 @@ async function run({ stipend, symbol, name, amount, step }) {
   step("Two test accounts created: a funder and a person");
 
   const client = chain.connect(stipend, stipendWasm, funder);
-  // Two paydays that are both due: six hours ago and the newest price.
-  const paydays = [latest.timestamp - 6n * HOUR, latest.timestamp];
+  // Two paydays that are both due: a few hours ago and the newest price.
+  const paydays = [latest.timestamp - BigInt(hours) * HOUR, latest.timestamp];
   const created = await chain.send(client, "create", {
     terms: {
       funder: funder.publicKey(),
@@ -96,10 +100,11 @@ async function run({ stipend, symbol, name, amount, step }) {
     step(`Payday ${payday + 1} paid: ${money(tokens(paid.result))}`, paid.hash);
     results.push(opened.result);
   }
-  const [before, after] = results.map((payday) => live.toRate(payday.price).toFixed(4));
+  const [before, after] = results.map((payday) => live.toRate(payday.price).toPrecision(6));
   const unit = name === "gold" ? "An ounce of gold" : `1 ${symbol}`;
   return (
-    `${unit} was worth ${before} dollars six hours ago and ${after} at the last price, ` +
+    `${unit} was worth ${before} dollars ${hours === 1 ? "an hour" : `${hours} hours`} ` +
+    `ago and ${after} at the last price, ` +
     `so the payment went from ${money(tokens(results[0].amount))} to ` +
     `${money(tokens(results[1].amount))}.`
   );

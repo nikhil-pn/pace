@@ -1,11 +1,11 @@
 {
   "network": "testnet",
-  "started": "2026-12-28T13:41:13.422Z",
-  "stipend": "CA6CY3JX323SGHIXQ6UWLSIQTOWNXIWBIBPMTAWB6EDNW6KGODFC7YVC",
+  "started": "2026-12-28T16:46:02.728Z",
+  "stipend": "CA6J2NONE4UN4LR5TZDQSVZ6HPYS23F7FL33DIQKCPBDVNGBDKLCPKIH",
   "id": 1,
-  "create": "2efba1851a7cbb0cd6499cb017a4e2aa40e09578c7423fca150e0d55be323296",
+  "create": "3e43d8b4e573d32dcb76185361162532cc3a1f65a771c6d255490a1de764392b",
   "token": {
-    "id": "CDF2ZAO22YEHOVUBVMUV6LLLFIH34J2GHP6EY77MHZLHYE2DYFWH5OQ3",
+    "id": "CAQ5FEZKNHG2KEDLCV3ZAIOAS2VUMDFDJAS755QLB2MKD4BBCZKZTIV6",
     "code": "tUSD"
   },
   "plan": {
@@ -18,7 +18,9 @@
     "base": 1000,
     "floor": 900,
     "ceiling": 1100,
+    "triggerPercent": 0,
     "maxStepPercent": 2,
+    "noticePaydays": 4,
     "graceHours": 24,
     "maxPriceAgeMinutes": 30
   }

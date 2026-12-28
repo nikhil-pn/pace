@@ -56,14 +56,17 @@ const created = await send(connect(stipend, WASM.stipend, funder), "create", {
     feed: REFLECTOR,
     asset: sepAsset(plan.follows),
     paydays: Array.from({ length: plan.paydays }, (_, i) => BigInt(first + i * every)),
-    recipients: people.map((k) => k.publicKey()),
     base: units(plan.base),
     floor: units(plan.floor),
     ceiling: units(plan.ceiling),
+    start_price: 0n,
+    trigger_bps: plan.triggerPercent * 100,
     max_step_bps: plan.maxStepPercent * 100,
+    notice: plan.noticePaydays,
     grace: BigInt(plan.graceHours * HOUR),
     max_price_age: BigInt(plan.maxPriceAgeMinutes * 60),
   },
+  people: people.map((k) => ({ address: k.publicKey(), shares: 1 })),
   deposit: units(deposit),
 });
 saveRecord(recordFile("live"), {

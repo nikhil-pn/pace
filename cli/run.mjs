@@ -18,7 +18,6 @@ import {
 } from "../lib/stellar.mjs";
 import { WASM } from "./files.mjs";
 
-const RECIPIENTS = 3;
 const TOKEN_CODE = "tUAH"; // a worthless test currency, issued per run
 const tokens = (whole) => BigInt(whole) * TOKEN_UNIT;
 
@@ -44,7 +43,8 @@ export function saveKeys(label, keys) {
 export async function setUp(dataset, rounds, log) {
   const treasury = await fundedAccount();
   const reporters = dataset.sources.map(() => Keypair.random());
-  const people = Array.from({ length: RECIPIENTS }, () => Keypair.random());
+  const households = dataset.stipend?.households ?? [];
+  const people = households.map(() => Keypair.random());
   const keeper = Keypair.random();
   const opener = Keypair.random();
   const funder = Keypair.random();
@@ -87,9 +87,10 @@ export async function setUp(dataset, rounds, log) {
   const actors = { reporters, keeper, opener, funder, people };
   if (!dataset.stipend) return { actors, record };
 
-  const { base, floor, ceiling, maxStepBps } = dataset.stipend;
+  const { base, floor, ceiling, maxStepBps, triggerBps, notice } = dataset.stipend;
+  const shares = households.reduce((sum, size) => sum + size, 0);
   // Enough for every payday at the ceiling: the programme can never run short.
-  const deposit = BigInt(ceiling) * BigInt(RECIPIENTS * rounds.length);
+  const deposit = BigInt(ceiling) * BigInt(shares * rounds.length);
   const token = await issueToken(
     treasury,
     TOKEN_CODE,
@@ -108,14 +109,17 @@ export async function setUp(dataset, rounds, log) {
       feed: feed.id,
       asset: { tag: "Other", values: ["BASKET"] },
       paydays: rounds.map((r) => r.timestamp),
-      recipients: people.map((k) => k.publicKey()),
       base: tokens(base),
       floor: tokens(floor),
       ceiling: tokens(ceiling),
+      start_price: 0n, // the first accepted basket
+      trigger_bps: triggerBps,
       max_step_bps: maxStepBps,
+      notice,
       grace: 7n * 86_400n,
       max_price_age: 0n, // our feed answers for the exact payday
     },
+    people: people.map((k, i) => ({ address: k.publicKey(), shares: households[i] })),
     deposit: tokens(deposit),
   });
   log(`programme ${created.result} created, ${deposit} ${TOKEN_CODE} locked\n`);
@@ -221,7 +225,7 @@ export function describe(dataset, entry) {
       ? `basket ${cents(entry.basket).padStart(8)} ${dataset.base}`
       : `REFUSED: ${names[failed]} (${entry.items[failed]})`;
   const pay = entry.amount
-    ? `each person gets ${(Number(entry.amount) / 1e7).toFixed(2)} (${entry.reason})`
+    ? `per person ${(Number(entry.amount) / 1e7).toFixed(2)} (${entry.reason})`
     : "";
   return `${entry.date}  ${price.padEnd(28)} ${pay}`.trimEnd();
 }

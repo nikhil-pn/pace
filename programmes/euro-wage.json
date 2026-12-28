@@ -8,7 +8,9 @@
   "base": 1000,
   "floor": 900,
   "ceiling": 1100,
+  "triggerPercent": 0,
   "maxStepPercent": 2,
+  "noticePaydays": 4,
   "graceHours": 24,
   "maxPriceAgeMinutes": 30
 }

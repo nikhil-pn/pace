@@ -28,10 +28,10 @@ export const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex"
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const TRANSIENT =
-  /timeout|timed out|ECONN|ENOTFOUND|EAI_AGAIN|socket|network error|fetch failed|429|50[234]|TRY_AGAIN|txBadSeq|txTooLate|could not be found/i;
+  /timeout|timed out|ECONN|ENOTFOUND|EAI_AGAIN|socket|network error|fetch failed|429|50[234]|TRY_AGAIN|txBadSeq|txTooLate|could not be found|retry later|queue full/i;
 
 /** Runs `action`, trying again when the network (not the contract) failed. */
-export async function withRetry(action, attempts = 5) {
+export async function withRetry(action, attempts = 8) {
   for (let attempt = 1; ; attempt += 1) {
     try {
       return await action(attempt);
@@ -57,7 +57,8 @@ export async function mapLimit(items, limit, worker) {
   return results;
 }
 
-async function sendClassic(source, operations, signers = []) {
+/** Sends plain operations. Contract operations need `simulate` for their fees. */
+async function sendOperations(source, operations, { signers = [], simulate = false } = {}) {
   return withRetry(async () => {
     const account = await server.getAccount(source.publicKey());
     const builder = new TransactionBuilder(account, {
@@ -66,18 +67,16 @@ async function sendClassic(source, operations, signers = []) {
     }).setTimeout(TIMEOUT_SECONDS);
     operations.forEach((operation) => builder.addOperation(operation));
     let transaction = builder.build();
-    if (operations[0].body().switch().name === "invokeHostFunction") {
-      transaction = await server.prepareTransaction(transaction);
-    }
+    if (simulate) transaction = await server.prepareTransaction(transaction);
     transaction.sign(source, ...signers);
     const sent = await server.sendTransaction(transaction);
     if (sent.status === "TRY_AGAIN_LATER") throw new Error("TRY_AGAIN_LATER");
     if (sent.status === "ERROR") {
-      throw new Error(`rejected: ${sent.errorResult?.result().switch().name}`);
+      throw new Error(`rejected: ${JSON.stringify(sent.errorResult)}`);
     }
     const done = await server.pollTransaction(sent.hash, { attempts: 40 });
     if (done.status !== "SUCCESS") throw new Error(`${sent.hash}: ${done.status}`);
-    return { hash: sent.hash, value: done.returnValue };
+    return sent.hash;
   });
 }
 
@@ -93,7 +92,7 @@ export async function fundedAccount() {
 }
 
 export const createAccounts = (from, keypairs, xlm) =>
-  sendClassic(
+  sendOperations(
     from,
     keypairs.map((k) =>
       Operation.createAccount({ destination: k.publicKey(), startingBalance: xlm }),
@@ -106,7 +105,7 @@ export const createAccounts = (from, keypairs, xlm) =>
  */
 export async function issueToken(issuer, code, holders, supply) {
   const asset = new Asset(code, issuer.publicKey());
-  await sendClassic(
+  await sendOperations(
     issuer,
     [
       ...holders.map((k) => Operation.changeTrust({ asset, source: k.publicKey() })),
@@ -116,15 +115,19 @@ export async function issueToken(issuer, code, holders, supply) {
         amount: supply,
       }),
     ],
-    holders,
+    { signers: holders },
   );
-  await sendClassic(issuer, [Operation.createStellarAssetContract({ asset })]);
+  await sendOperations(issuer, [Operation.createStellarAssetContract({ asset })], {
+    simulate: true,
+  });
   return asset.contractId(PASSPHRASE);
 }
 
 export async function uploadWasm(keypair, name) {
   const wasm = readWasm(name);
-  await sendClassic(keypair, [Operation.uploadContractWasm({ wasm })]);
+  await sendOperations(keypair, [Operation.uploadContractWasm({ wasm })], {
+    simulate: true,
+  });
   return sha256(wasm);
 }
 
@@ -165,12 +168,19 @@ export function send(client, method, args) {
     const transaction = await client[method](args, {
       timeoutInSeconds: TIMEOUT_SECONDS,
     });
-    unwrap(method, transaction.result);
-    const sent = await transaction.signAndSend();
-    return {
-      hash: sent.sendTransactionResponse.hash,
-      result: unwrap(method, sent.result),
-    };
+    const simulated = unwrap(method, transaction.result);
+    await transaction.sign();
+    const hash = Buffer.from(transaction.signed.hash()).toString("hex");
+    try {
+      const sent = await transaction.send();
+      return { hash, result: unwrap(method, sent.result) };
+    } catch (error) {
+      // The answer can get lost although the transaction went through. Sending it
+      // again would then be refused as a repeat, so look before retrying.
+      const found = await withRetry(() => server.getTransaction(hash));
+      if (found.status === "SUCCESS") return { hash, result: simulated };
+      throw error;
+    }
   });
 }
 

@@ -4,7 +4,7 @@ name: Keeper
 # make these calls, and the contract only pays the people in the programme.
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:

@@ -76,8 +76,23 @@ linked failures were sent on purpose and failed on chain.
 We ran [cargo-mutants](https://mutants.rs) 27.1.0, which breaks the contracts on purpose, one
 small change at a time, and checks that a test notices.
 
-<!-- mutants -->
-<!-- /mutants -->
+It made 363 changes. 31 did not compile. Of the other 332, the tests caught 328, and one more
+after we added a test for it. The three that are left:
+
+- In `create` and `close`, "more than 0" can become "0 or more". The only difference is a
+  transfer of 0, so there is nothing to test.
+- In the feed, the point at which a stored round gets its 90 days renewed can move. The
+  tests check that a new round starts with 90 days, not when they are renewed.
+
+The first run missed 19. Nine tests were written from that list. The random test was left out
+of these runs because it is slow.
+
+## Known flaws in what we depend on
+
+Checked on 28 December 2026. `npm audit` finds none; the Stellar SDK asks for an `axios`
+release with two known flaws, so `package.json` picks a newer one. Four Rust packages have an
+open advisory (`chrono`, `crypto-bigint`, `curve25519-dalek`, `paste`). All four belong to the
+simulator that runs the tests, and none is part of the deployed contracts.
 
 ## What still works against Pace
 

@@ -1,0 +1,118 @@
+{
+  "network": "testnet",
+  "started": "2026-12-28T16:30:07.520Z",
+  "attacks": [
+    {
+      "who": "Stranger",
+      "attack": "posts a price in a reporter's name",
+      "outcome": "failed on chain: the signature is missing",
+      "held": true,
+      "hash": "d289356d6638557d8b67eb2409db3248c2a736f3bf363776968d6b7876b794d5"
+    },
+    {
+      "who": "Stranger",
+      "attack": "posts a price in their own name",
+      "outcome": "report refused: NotReporter",
+      "held": true
+    },
+    {
+      "who": "Reporter",
+      "attack": "changes an answer after the round",
+      "outcome": "report refused: RoundClosed: The round is older than, or equal to, one that is already settled.",
+      "held": true
+    },
+    {
+      "who": "Stranger",
+      "attack": "claims money for themselves",
+      "outcome": "claim refused: NotRecipient",
+      "held": true
+    },
+    {
+      "who": "Two strangers",
+      "attack": "claim the same payment at the same moment",
+      "outcome": "1 of 2 failed on chain, the person has 100.00",
+      "held": true,
+      "hash": "79c27ec60d99ba66abaae517e798af61117654d800383c098256095301694e2f"
+    },
+    {
+      "who": "Stranger",
+      "attack": "claims somebody else's payment",
+      "outcome": "the payment went to its owner, who has 200.00",
+      "held": true,
+      "hash": "61040ff9cd8d00c307d3c8d24b2c6cfa1045d98e22ae2409f7d0cdd22e4193e9"
+    },
+    {
+      "who": "One reporter of three",
+      "attack": "posts three times the real price",
+      "outcome": "feed refused: everyone gets 100.00 again",
+      "held": true
+    },
+    {
+      "who": "All reporters together",
+      "attack": "post a thousand times the real price",
+      "outcome": "step limit: the payment rises to 110.00 and no further",
+      "held": true
+    },
+    {
+      "who": "Stranger",
+      "attack": "ends somebody else's programme",
+      "outcome": "failed on chain: the signature is missing",
+      "held": true,
+      "hash": "6d22bd3ebadb0b53a17e6b50645a47bf8d8eaa054d3539f89b241ca4edaf2130"
+    },
+    {
+      "who": "Funder",
+      "attack": "removes a family just before they are paid",
+      "outcome": "the removal starts at payday 6; paydays 4 and 5 stay theirs",
+      "held": true,
+      "hash": "940d3613299f871095149528fa284ebdb26109d243fa7b444b1a64e43d2d6a4e"
+    },
+    {
+      "who": "Funder",
+      "attack": "adds their own account with 10,000 shares to empty the pot",
+      "outcome": "set_shares refused: PotTooLow: Not enough money for everyone, so nobody is paid until it is topped up.",
+      "held": true
+    },
+    {
+      "who": "Funder",
+      "attack": "ends the programme just before a payday",
+      "outcome": "gets 420.00 of 1320.00; two more paydays stay covered",
+      "held": true,
+      "hash": "b27119d7d711e90d8b6d0c38cc024760a035666054e9ece8dc6c1da2b1243f1f"
+    },
+    {
+      "who": "Funder",
+      "attack": "ends it a second time to get the rest",
+      "outcome": "gets 0.00",
+      "held": true,
+      "hash": "dd97e382b7bbd87470726cd3c4bbeb59acceb967bda832093892e117e349a3a9"
+    },
+    {
+      "who": "Funder",
+      "attack": "adds their own account while the programme ends",
+      "outcome": "set_shares refused: Closing: The funder has ended the programme, so its people cannot change.",
+      "held": true
+    },
+    {
+      "who": "Stranger",
+      "attack": "opens a payday after the end",
+      "outcome": "open refused: Finished: Every payday has been opened.",
+      "held": true
+    },
+    {
+      "who": "Accounting",
+      "attack": "after everything above",
+      "outcome": "person 510.00, family 1020.00, funder 8470.00, contract 0.00",
+      "held": true
+    },
+    {
+      "who": "Stranger",
+      "attack": "opens a payday one day early",
+      "outcome": "open refused: TooEarly: The payday's date has not come yet.",
+      "held": true
+    }
+  ],
+  "feed": "CDCUPSPV56WB26ERYAVXHJDF66ENS3RLNK3DXXCGDEWPO3AUIRK2EFAG",
+  "stipend": "CC4EPHYHTFI6PPD4L26XFMX6H7XH3UGYJN4H7PL5UYLIUCO6LMAPSCVM",
+  "finished": "2026-12-28T16:40:59.124Z"
+}

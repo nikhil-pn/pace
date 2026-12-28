@@ -189,8 +189,8 @@ lists what we tried against them, including two attacks that worked on our first
 - The notice protects people only as far as the pot reaches. It is locked when a programme
   starts, when shares are raised and when the programme ends; a funder can still stop adding
   money, and then paydays wait.
-- The payout file follows the platform's published rules. We have not run a full disbursement
-  with it.
+- The Disbursement Platform's own code accepts our payout files, up to 10,000 people
+  ([how we checked](docs/DISBURSEMENT.md)). We have not sent a disbursement with one.
 - Addresses and amounts of on-chain recipients are public. Paying through one disbursement
   account avoids that, but people then have to trust the account's owner to pass the money on.
 - The contracts have 81 tests and no outside audit.
@@ -212,7 +212,7 @@ contracts/stipend   amounts, paydays, claims
 lib/                price arithmetic and chain access, shared by Node and the page
 cli/                demo, replay, verify, attack, live, keeper, sdp
 programmes/         settings of the live programme, an example list of people
-docs/               design notes, attacks
+docs/               design notes, attacks, paying through the Disbursement Platform
 web/                the page
 deployments/        contract ids and every transaction hash
 ```

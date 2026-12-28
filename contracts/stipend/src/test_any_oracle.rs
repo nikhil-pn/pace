@@ -135,3 +135,10 @@ fn an_absurd_first_price_does_not_become_the_start() {
     p.open(0, GRACE, Mood::Quotes(i128::MAX, 0)).unwrap();
     assert_eq!(p.s.stipend.state(&p.id).unwrap().start_price, 0);
 }
+
+#[test]
+fn a_price_of_zero_counts_as_no_price() {
+    let p = Plain::new();
+    p.open(0, 0, Mood::Quotes(1_000, 0)).unwrap();
+    assert_eq!(p.open(1, 0, Mood::Quotes(0, 0)), Err(Error::FeedPending));
+}

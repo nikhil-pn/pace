@@ -2,7 +2,10 @@
 
 use super::test::{Setup, BASE, UNIT};
 use super::*;
-use soroban_sdk::{testutils::Address as _, vec};
+use soroban_sdk::{
+    testutils::{storage::Persistent as _, Address as _},
+    vec,
+};
 
 /// Two people with 1 and 3 shares, two paydays of notice, and a pot that is
 /// enough for everything.
@@ -45,6 +48,9 @@ fn a_household_is_paid_per_share() {
     assert_eq!(payday(&s, id, 0, &[&a, &b]), [1, 3]);
     assert_eq!(s.token.balance(&b), BASE * 3);
     assert_eq!(s.stipend.payday(&id, &0).unwrap().shares, 4);
+    assert!(s.stipend.is_paid(&id, &0, &a));
+    assert!(!s.stipend.is_paid(&id, &1, &a));
+    assert_eq!(s.stipend.count(), 1);
 }
 
 #[test]
@@ -114,6 +120,43 @@ fn a_cut_can_be_taken_back() {
 }
 
 #[test]
+fn an_ended_place_no_longer_counts_as_a_promise() {
+    let s = Setup::new();
+    let id = households(&s);
+    let b = s.person(1);
+    assert_eq!(s.stipend.set_shares(&id, &b, &1), 2);
+    payday(&s, id, 0, &[]);
+    payday(&s, id, 1, &[]);
+    // The 3 shares ended with payday 1, so 2 shares are more, not fewer.
+    assert_eq!(s.stipend.set_shares(&id, &b, &2), 2);
+}
+
+#[test]
+fn changes_leave_no_empty_places_behind() {
+    let s = Setup::new();
+    let id = households(&s);
+    let b = s.person(1);
+    let count = || s.stipend.places(&id).unwrap().len();
+    s.stipend.set_shares(&id, &b, &4);
+    s.stipend.set_shares(&id, &b, &5);
+    assert_eq!(count(), 2);
+    s.stipend.set_shares(&id, &b, &0);
+    assert_eq!(count(), 2);
+}
+
+#[test]
+fn a_cut_is_allowed_even_when_the_pot_is_short() {
+    let s = Setup::new();
+    let mut terms = s.terms();
+    terms.notice = 2;
+    let id = s.create_with(&terms, terms.ceiling * 4);
+    s.price(0, 1_000);
+    s.stipend.open(&id);
+    assert!(s.stipend.state(&id).unwrap().free < terms.ceiling * 4);
+    assert_eq!(s.stipend.set_shares(&id, &s.person(0), &0), 3);
+}
+
+#[test]
 fn a_funder_cannot_add_people_to_eat_up_the_guaranteed_money() {
     let s = Setup::new();
     let mut terms = s.terms();
@@ -156,8 +199,8 @@ fn rejects_people_who_cannot_be_paid() {
     let change = |who: &Address, shares: u32| s.stipend.try_set_shares(&id, who, &shares);
     assert_eq!(change(&nobody, 0), Err(Ok(Error::NotRecipient)));
     assert_eq!(change(&itself, 1), Err(Ok(Error::BadTerms)));
-    assert_eq!(change(&nobody, 1_001), Err(Ok(Error::BadTerms)));
-    assert_eq!(change(&nobody, 1_000), Ok(Ok(0)));
+    assert_eq!(change(&nobody, 10_001), Err(Ok(Error::BadTerms)));
+    assert_eq!(change(&nobody, 10_000), Ok(Ok(0)));
 
     let person = |address: &Address, shares: u32| Person {
         address: address.clone(),
@@ -168,7 +211,7 @@ fn rejects_people_who_cannot_be_paid() {
         vec![&s.env],
         vec![&s.env, person(&a, 1), person(&b, 1), person(&a, 2)],
         vec![&s.env, person(&a, 0)],
-        vec![&s.env, person(&a, 1_001)],
+        vec![&s.env, person(&a, 10_001)],
         vec![&s.env, person(&itself, 1)],
     ] {
         assert_eq!(
@@ -221,4 +264,14 @@ fn views_answer_none_for_an_unknown_programme() {
     assert_eq!(s.stipend.worst_case(&7), None);
     assert_eq!(s.stipend.guaranteed(&7), None);
     assert_eq!(s.stipend.payday(&7, &0), None);
+}
+
+#[test]
+fn a_programme_is_kept_for_at_least_ninety_days() {
+    let s = Setup::new();
+    let id = s.create(0);
+    let ttl = s.env.as_contract(&s.stipend.address, || {
+        s.env.storage().persistent().get_ttl(&Key::Terms(id))
+    });
+    assert_eq!(ttl, 90 * 24 * 60 * 60 / 5);
 }

@@ -12,7 +12,7 @@ use crate::types::{Error, Person, Place};
 pub const MAX_PLACES: u32 = 150;
 /// Most people at the start.
 pub const MAX_PEOPLE: u32 = 100;
-pub const MAX_SHARES: u32 = 1_000;
+pub const MAX_SHARES: u32 = 10_000;
 /// End of a place that has no end yet.
 const OPEN_END: u32 = u32::MAX;
 

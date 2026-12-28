@@ -217,8 +217,8 @@ impl Stipend {
             terms.notice,
         )?;
         cost(&terms, &places, state.opened, state.end).ok_or(Error::BadAmount)?;
-        let grows = shares > 0 && from == state.opened;
-        if grows && state.free < promised(&terms, &places, &state).ok_or(Error::BadAmount)? {
+        let starts_now = from == state.opened;
+        if starts_now && state.free < promised(&terms, &places, &state).ok_or(Error::BadAmount)? {
             return Err(Error::PotTooLow);
         }
         save(&env, &key, &places);

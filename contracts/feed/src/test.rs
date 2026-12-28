@@ -1,6 +1,8 @@
 use super::*;
 use soroban_sdk::{
-    testutils::{Address as _, Events as _, Ledger as _, MockAuth, MockAuthInvoke},
+    testutils::{
+        storage::Persistent as _, Address as _, Events as _, Ledger as _, MockAuth, MockAuthInvoke,
+    },
     vec, Event as _, IntoVal,
 };
 
@@ -408,4 +410,37 @@ fn bad_configurations_cannot_be_deployed() {
 #[should_panic(expected = "Error(Contract, #1)")]
 fn the_constructor_enforces_the_configuration() {
     Setup::with(|c| c.quorum = 0);
+}
+
+#[test]
+fn prices_seen_this_second_count_and_later_ones_do_not() {
+    let s = Setup::new();
+    s.env.ledger().set_timestamp(T1);
+    let prices = vec![&s.env, 4_000, 5_000];
+    let report = |who: usize, seen: u64| s.feed.try_report(&s.reporters[who], &T1, &seen, &prices);
+    assert_eq!(report(0, T1), Ok(Ok(())));
+    assert_eq!(report(1, T1 + 1), Err(Ok(Error::FromTheFuture)));
+}
+
+#[test]
+fn reports_and_rounds_can_be_read_back() {
+    let s = Setup::new();
+    let who = &s.reporters[1];
+    assert_eq!(s.feed.report_of(&T1, who), None);
+    assert_eq!(s.feed.round(&T1), None);
+    let round = s.full_round(T1, [4_000; 3], [5_000; 3]);
+    assert_eq!(s.feed.round(&T1), Some(round));
+    let report = s.feed.report_of(&T1, who).unwrap();
+    assert_eq!(report.prices, vec![&s.env, 4_000, 5_000]);
+    assert_eq!(report.observed_at, T1);
+}
+
+#[test]
+fn a_verdict_is_kept_for_at_least_ninety_days() {
+    let s = Setup::new();
+    s.full_round(T1, [4_000; 3], [5_000; 3]);
+    let ttl = s.env.as_contract(&s.feed.address, || {
+        s.env.storage().persistent().get_ttl(&Key::Round(T1))
+    });
+    assert_eq!(ttl, 90 * 24 * 60 * 60 / 5);
 }

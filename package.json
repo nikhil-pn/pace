@@ -5,14 +5,26 @@
   "description": "A cash stipend that keeps up with food prices, on Stellar",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "demo": "node cli/demo.mjs",
     "verify": "node cli/verify.mjs",
     "replay": "node cli/replay.mjs",
-    "test": "node --test \"lib/*.test.mjs\""
+    "test": "node --test \"lib/*.test.mjs\"",
+    "build": "node scripts/build.mjs",
+    "page": "node scripts/build.mjs --serve",
+    "format": "prettier --write cli lib scripts web",
+    "lint": "prettier --check cli lib scripts web"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.4.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "esbuild": "^0.25.12",
+    "prettier": "^3.10.3"
   }
 }

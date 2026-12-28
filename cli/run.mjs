@@ -48,7 +48,11 @@ export async function setUp(dataset, rounds, log) {
   const keeper = Keypair.random();
   const opener = Keypair.random();
   const funder = Keypair.random();
-  const everyone = [...reporters, keeper, ...(dataset.stipend ? [opener, funder, ...people] : [])];
+  const everyone = [
+    ...reporters,
+    keeper,
+    ...(dataset.stipend ? [opener, funder, ...people] : []),
+  ];
   saveKeys(dataset.name, {
     treasury,
     keeper,
@@ -220,5 +224,3 @@ export function describe(dataset, entry) {
     : "";
   return `${entry.date}  ${price.padEnd(28)} ${pay}`.trimEnd();
 }
-
-

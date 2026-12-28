@@ -7,3 +7,4 @@ test_snapshots/
 *.secret
 *.log
 .DS_Store
+deployments/my-demo.json

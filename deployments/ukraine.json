@@ -1,0 +1,989 @@
+{
+  "network": "testnet",
+  "dataset": "ukraine",
+  "started": "2026-12-28T11:13:37.277Z",
+  "feed": {
+    "id": "CCFGFPKBUJI6EQ2HQTMEITXK6UMASURXYSFR4QNZR4ERZOCYS5WL34AL",
+    "deploy": "0b3cf4cc658b8e44dac467a00cabd90f315edf28861dd97634b0e7c247eccb7b",
+    "wasm": "88d2063abe8b3c405960ce784b6c2bf7bd8f3921146c9e81871862bdefc1428b"
+  },
+  "reporters": {
+    "Kyiv": "GDAZIWKVFF4OQYQJZ77O46JRDFI72RCIUTKGMKJ4G2GVB5FPMVE4RVYH",
+    "Lviv": "GA5EJPRTNSGSZC2JWUVM42BBCKSIQJ5CYMEHFEOXCXIEB7GW2A7AZZNO",
+    "Odesa": "GBH63E54P6RTYQECNXU6LDM4NDZPZABGYVDDBD7RBLLYXDLMR3BXLQWJ"
+  },
+  "rounds": [
+    {
+      "date": "2024-01-15",
+      "basket": "96659",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "bf1ef78cfdbf2398142330e7ee6bec75489bd793e6bfbd4158acf9596a73f806",
+        "91536c876589ea518e3b7b6d2603fb734cb8e554bc787e6a077aa4bbaf20273a",
+        "2d84df9ff237a913f11d8dcac8421c120dcb7adeae9c25c50732e331fe057e04"
+      ],
+      "settle": "ca33b8993f5132fd3c86991c31b66a9aaacc7780d2f24268b1d32a43f5595de3",
+      "amount": "36000000000",
+      "reason": "followed",
+      "open": "949dfd929b73fbcbb8cece32e43d71bc84458b71fd0797107566b7052b2b5752",
+      "claims": [
+        "094af8862e931a6c70b74a3b7006664706d0bcd6137b9b7eeb47e1ec5db8b320",
+        "9ae3c4047c1380e24b82e7e9ba387bbc695fef963ebd40fe96f74e9d1460392d",
+        "58c05fd5a816ede694f01a46a6494786ffb7b24f93ed2b806f8a9ce7763aba35"
+      ]
+    },
+    {
+      "date": "2024-02-15",
+      "basket": "96237",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "c296a5fc582fd9f636e4ecd5981d405a24f578b7ee1ea2ce0720ada63d375588",
+        "f5974bf236a9c185dae7e5fc8eec29a9c5a8653dfaafe5a7391f7242839d16f8",
+        "57e03fecd381ec5eefd4bf929ccc5c011e2cedb97160effe2b38c19b866a0fea"
+      ],
+      "settle": "6a97cae16cd7e1c13b4a2e9a76e459195537fc3a431c682e3d78f726238b631c",
+      "amount": "36000000000",
+      "reason": "floor",
+      "open": "2e8d8c25fb2218d04fc555655c9c215b1507d980f907f50556b9aebff648dd1b",
+      "claims": [
+        "8a15c1c4176cfd48cc958c36b1e93da73a2e14bc9ab73f0ff195b3bc7109ce17",
+        "f5da745b70f43c15fa31f593b4d23e583aed6a37f724e69225714b7fff851eed",
+        "e86c3d97efd1b21366fc7300df4f6172adfe43f57f0d5acbdbe60523454635bf"
+      ]
+    },
+    {
+      "date": "2024-03-15",
+      "basket": "94993",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "2c45896435aea7dbd8a48e21fe6533f37569ee794277bc290172a858df59f2dd",
+        "2d4cbfae6fb9179da5aa6905a4ccc653b9375156120ddef6dcc9aea726f2d1ee",
+        "7fbc6ef0d850428f08589f171ab99b1af6f78b26f75ba7d229998efd96b35f18"
+      ],
+      "settle": "0cb55088ebd3ba225d67a96cd610172e81856e911c605e2c5d533ee317fa0c75",
+      "amount": "36000000000",
+      "reason": "floor",
+      "open": "e583c2a8f9d9e0033a15688ab35944ab3595757c0f56188a0718531822fbe847",
+      "claims": [
+        "09f98912d4c4f1b569fbdb426cfa19a02e572d8d05630d75ebd705f5a1901112",
+        "5ced07ecefeb4452041cebde305cebcf1d43b7dda3817bc2f09ae220214ebca6",
+        "3aedefb7e04d083488f7456e3fe42bc457b284331f16d9bd8250f9d95d6304be"
+      ]
+    },
+    {
+      "date": "2024-04-15",
+      "basket": "94788",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "820a230d56d8e3fa9771c5aeeb0f2ba04b2a18bb13f5519268a9307ef3561731",
+        "4010eacfd4cce07b55333cd772b42fce6eac9e0e2d12895fda2c9ad6ba86af7d",
+        "7c2b04330c33ceded36e726efa68871fe43263f838b8c27c5961a4a615e42b4c"
+      ],
+      "settle": "45843d83b3b689c8d60946964a3e2c26dfc6ae26e433e97c7ad7556ada5460d6",
+      "amount": "36000000000",
+      "reason": "floor",
+      "open": "6b019175c83e5c538e14ceb32c595f3c340c0a4eb7ab45908620b2c06116dbdf",
+      "claims": [
+        "d749228cf4c906ee0a525addae46a3ab6ea47491887bb9bb7dcb391071f5ddc8",
+        "a722bfe8a34713e7b8ee6a73992a2590e104c0669d8f144fba10ba57a5b00869",
+        "36cc001b04aa0993e7bd1d160072b735b8ad4ed535479c88f4692c2ad63e5956"
+      ]
+    },
+    {
+      "date": "2024-05-15",
+      "basket": "97065",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "fc170f20b90815cfec2de0f8e012de01f493c5247917e5ef8b0f7e54bc1c92c9",
+        "f59202aca1ddb6f10af34d093cbac0362212e948798bdc7a0c56e0d0a25b3e9b",
+        "0fbcb66194b36b78965cb0acf0336899a11f9c86d4f1b1bc692b06856868ec69"
+      ],
+      "settle": "8b444e1a6f74bb281b4e3d40aaca535de2422e4d19dc64809c67eeca1ff3295a",
+      "amount": "36151211992",
+      "reason": "followed",
+      "open": "15adf530a839549e8f0ee50bf01ab272e25192befe9ee527fd394de6d53a22c3",
+      "claims": [
+        "3e0905ed029fdfa0021966b7ed684525cda5d5d6dbd9cf43cdc57485a52dc7a9",
+        "6d7995e92b587f63a95ede1abf69278d4af3f679aa60c0245dc4a4680a9c5471",
+        "53519d1ba5df752cb78e406ae4f3fe726bbe878558388b1a8c907990031a95b2"
+      ]
+    },
+    {
+      "date": "2024-06-15",
+      "basket": "96754",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "7b0e76d2c847ae4a08dbd7c6dad9606b5479c4c694f1d4a37259a492b6a97953",
+        "86c63ac825b75f56b6a539c38f0e2d60d858eb558019cdfb9a2a15644512eee4",
+        "8391241fa212ec9accb8d67403e2a648255d85b60e8568189cdd9a80309a98f5"
+      ],
+      "settle": "6a7bc017ee57128d5d28c5604f11f23b49be4c7bc19be481725e2b3c745018d6",
+      "amount": "36035382116",
+      "reason": "followed",
+      "open": "1ae8a1296f6db734aa329d1c42cbcf65a283e654091c6a3f07d94bcdb0ac6573",
+      "claims": [
+        "edb2cdb5b7e810e53ff01f20355d0a4284acec9babb949fa98e14f3f0366315d",
+        "840fc9aad4c4689c3d1bd193330b12bf0eca222ac1b4dab9b06d75a4ded1275b",
+        "03d4ec861bf8f9ff60ba79922eee12c055d7f5bb1b7d73860461b1cdd8f2a35b"
+      ]
+    },
+    {
+      "date": "2024-07-15",
+      "basket": "98248",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "2853c09c9cf43750a803ee39c446ceb5f45c91023dbe428095463c48825c9f1a",
+        "953f08ef6d0717fca5aa5f6a4e49df43370591783084f2e206efaad8b6818fd1",
+        "7665f88500d173eb0f34a4ddb3ac3d7d99776bf3e67c0c7692e40c3c6c1f935b"
+      ],
+      "settle": "27fd32282fc2304011e8384cf5f68891a2d654b3986c451e4747bd40d24e970b",
+      "amount": "36591812454",
+      "reason": "followed",
+      "open": "6c16749cba1e210d760c571909943b5b6d338938d81eed7d00769bee57c17e8c",
+      "claims": [
+        "0710757624dc0b6bdbffc236c04ae3c271a23cc1ef96cd45e1199a5139eb5eab",
+        "991271128ae6a86621415221785ba1d91ad504d9a7cd2630c0df361e2ba31f5f",
+        "5d1f8fa57023ba3cbaba3a5f81fa0ebd3438fece636b0e036fa04508837a5ec4"
+      ]
+    },
+    {
+      "date": "2024-08-15",
+      "basket": "99496",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "089937be3fca9cb7fbe330a973beb522a84c47d3340600f4deb9b0a4c16f7720",
+        "00b748b889d3a612e0d4c4f4c0883f2882337deab5f4d5ad30ef2a62905bc567",
+        "9e0799749b66a425cbedad9d07820dd8648625577aa54fbe7961c43e28b2a80e"
+      ],
+      "settle": "1db0fd8781a4a4b505149f9af1b8b68642cdaa3f528b629a1372ce9ab8c58334",
+      "amount": "37056621732",
+      "reason": "followed",
+      "open": "1de4fb6053ef03dc6b05e6a94bf0b2dce5575c1ad148a35f14a17dd470434a17",
+      "claims": [
+        "e0dcdcc0c633ee5399492befc7dec1be4e50a8811fd33bb3477041433fc6ccb9",
+        "d877e7effec89b217da0c130f98a833d14fdda129a5a715791d31a65c6d047ba",
+        "da7861236fcdf6aab4546f8b346b06c035d9b9ce1c0db16747ac59a189e8eec7"
+      ]
+    },
+    {
+      "date": "2024-09-15",
+      "basket": "0",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "spread",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "2cfe119e447b70d78cb4ddf27d68e34c27c4e7f0dd4552360a83960a82293079",
+        "30f81f20c51eaff59af74673a6e76e24d6dfe6dc7f437ac4008f425c4c0331d4",
+        "acfe2f00d9483c7ddc47df3462615afd5714b1ec4cda9b1059dcef2a4c68792e"
+      ],
+      "settle": "9118b2be0ca2026b263ba91c0d724dd5f0212b8ffaf17ad007abd6e50efef2ac",
+      "amount": "37056621732",
+      "reason": "feed refused",
+      "open": "a2a41d664685b9baebb40593a632d16bfdbd3082854754698867835b5c072afd",
+      "claims": [
+        "e3fdc0a4859cedf682bda9d047bf5fcfc1bff80ea19e55fc231ba67ed278aaf8",
+        "3f9a89b6b913e7f6d0f7927ba95993b755637a0ff65795a738934fe6c3e3f871",
+        "f929f20a55ba90e3fe1c16ec4510093cfe59024098d5d3afd76e3b64b4938a37"
+      ]
+    },
+    {
+      "date": "2024-10-15",
+      "basket": "0",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "spread",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "b2019651f7c2902a297df7a062888602bd26cdd8ae48ba5b1a82c68930b09fa7",
+        "c9e51a024564f50f6887f0bca22f5480368dbec34cfe43c24f975f6804e28466",
+        "35ca3b4ca7ceed9eb24cc3ebe7fb81cbb96f4b69743425e05d6ce7c0832ef711"
+      ],
+      "settle": "49d1e2a93d120afcf56997addafe42b455db387a5d872f4e8178bc2ab4d892aa",
+      "amount": "37056621732",
+      "reason": "feed refused",
+      "open": "ec36d8972877eaab851d5fc36046a592b4f9ea9072f23eb61ccc50aa435d025c",
+      "claims": [
+        "b3e0ca2643512df31d58fd205a100d5b117acd8413661125b296f42e4b080f81",
+        "89bff9601f4da61f0386be368ef269e64d365612daf3a3fb1f7e341d3d4e5cd8",
+        "fc665b2f50d4d5cddebb1ef4ef886f905bd7b704edc186d99c9520835c7bd79e"
+      ]
+    },
+    {
+      "date": "2024-11-15",
+      "basket": "104033",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "b0bd54a58006cd6611bef97bc1b56f5d7c29aa0bf8f0ee612fed725a84c6de9f",
+        "0d6097c39eb64c1f249cad33f25b935c4c0f55d7daaed8a93284b48fc74a0616",
+        "1ca0a0a8a46eaa6c50f501c947ff2f418902fa136cbb752ffa06c50d1421f141"
+      ],
+      "settle": "2e37ce516e16d5145ea4ea179c5f2186eca5d62563d68b96107975869b6ce261",
+      "amount": "38746397128",
+      "reason": "followed",
+      "open": "911f16f1d4242a7cd2f095d6b161e01f254fdae7d6ed3fb73ffe1a36c126c0d4",
+      "claims": [
+        "956439c31252a5ea0670fb173a6ae479dd3bbda66f1826ef5acb05a31c8fc979",
+        "c5f7fca4a3ea9c427d8e9e8f59aadcbdd3076b19a535e3ea1ac0eee54aea132d",
+        "d5789f7b7436e83157ca64880015ad19a2bf41afcd98e7b1238aa726bed4e40e"
+      ]
+    },
+    {
+      "date": "2024-12-15",
+      "basket": "104990",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "a0ea4760c9cd691f498a070d442da9f7a9847d44a5d3bd1e40d932cd6746316b",
+        "f075ea02844609727df7d0ed9daaa48be95b92f4931c5d0769b561fedea83d4c",
+        "c2ad02991e25d21fbe93420921682a4ab275b102efdcce8e55d725f522cbb239"
+      ],
+      "settle": "c2d6aa17d610a71573338e8c259096e34eb54f9cca85957ffc98fb7d3b3b9f06",
+      "amount": "39102825396",
+      "reason": "followed",
+      "open": "514e54e1cfe2c641ef1fcf57c9fd221ae343debaed0e9ef7be4a62ba6af2160e",
+      "claims": [
+        "4f9ea5a48b408c072c1dfe504e03927dc534eb2f822e2ea6cdcd12bef5fb71e5",
+        "e5fcd8f626c28de9ce8b2e2cfc708da8192af77f0fd042c045f64afc19f16365",
+        "aa78f37c03c20b5cf2e5d9f72f7f39cd6c67eba4ad872d48c336d64b5adfa5c5"
+      ]
+    },
+    {
+      "date": "2025-01-15",
+      "basket": "108859",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "a063edf6c8c5ef83d1f3b11c48f9341d856d3a5f3c5cd12a33d3f4ffced8003d",
+        "3bc6d39b8136a150eb1ffcc87703adabd699d4d21cd22ed8a58b218f7069e642",
+        "e1b94f12905750d4f5da4149664a384fa8ab4afe98b927ed2d7b57d77fc632a9"
+      ],
+      "settle": "f091a29b07ed6c4fd157718e515403df68fdeccb3856d67fa6b9ef58ff5caad2",
+      "amount": "40543808646",
+      "reason": "followed",
+      "open": "02a1a9aa1f61650da5af3eb5055367e909a7df2f3eaa6c83b7bc367a4edbb941",
+      "claims": [
+        "82f54c0f6c72a677590b489ee08eee8430573342888ec87d01010656dab99eab",
+        "6fceeb62ca355c6cc50bc2ded12697d033d1d4f1b30f5d6d683bc96c87fb44f3",
+        "4b849936610546ead25c50fa18b19dbfc4980903f28741a08fee9aa160340cc6"
+      ]
+    },
+    {
+      "date": "2025-02-15",
+      "basket": "109305",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "a7ad3de66d2565062e8c128b731fc7c4103c921324fe213ec1b16f31f10b6590",
+        "49aa0ac97bc94930a3dff4d36a6b379b2e36a804d1499a4b3b7bd225df361970",
+        "5bf57ac5480243693b7cb1aef8c2e9483be8553a0740c69331a099e9cb7ed4cf"
+      ],
+      "settle": "dfb33f8f15f3c9486631fd9d0c148290e35ce8af5546aa1420e6873413e86020",
+      "amount": "40709918372",
+      "reason": "followed",
+      "open": "da4d28c7d59d3aa326faee5868010e2b9f5208594d6d1e7b2f0955372400f240",
+      "claims": [
+        "ecdd6c725fd3b4a86629296f5eeb86310906fa510d1bebfa6761101b7b15f5cc",
+        "0504680e5647e7f4a988bdbd058dd7b741c6e0e249ab1db3fd9641de72bb05cc",
+        "77e82c21aca7bf3d4a4349ab25cfbf3b8e7ec3cbddcd5ce80822a82a15f9418b"
+      ]
+    },
+    {
+      "date": "2025-03-15",
+      "basket": "110706",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "4ab53bfe04416b658ba17702364891e42a4a049c64bbd5f0f72788272c268332",
+        "879d7610abdf68b4e877a1eacd8515ec3f59cb873c9992746710b1e22fc955f6",
+        "084c59515bade0208e6c024fa73c4c89526ebcfdc618298d833e95ea2bd9e735"
+      ],
+      "settle": "3ea1627c6b83356dce58ec6a36bc5750aeb991ca92874d2211ed85e3fb1addba",
+      "amount": "41231711480",
+      "reason": "followed",
+      "open": "1c7ea7315d945ce86bc39d32047dfa10e9d1788581856aea35e38d4e1f897847",
+      "claims": [
+        "4cf2a5338b78b0795a7f64ae9db6574b1efa76a83c070e0fc5988debd6f3adcf",
+        "c5ad3b5eef3deaa8830638af4fdafc8957f981d37a67b80d7499c30723a87bbe",
+        "c0ffd3a285d1fe5bf6baedab4a95f4a680329320424450c0515cf9a9e3f29bd8"
+      ]
+    },
+    {
+      "date": "2025-04-15",
+      "basket": "116197",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "9807f526435eb3effa72b06146ed842ae0564c6269bc4bcccc8c3c1baf85a078",
+        "d527e3a0871fbcf20552be24f0cf6aa1cbe70e1e0aab5c03a5b640916e5a4b75",
+        "a5f1a42fb4cb25be90e170d931c024bf67ed95cde216e8a0468b0db8e4754539"
+      ],
+      "settle": "5d9d11ffdc6f365d6efb9e45dc435b7657a501a1fd3b72e087578b79da14dd5d",
+      "amount": "43276797814",
+      "reason": "followed",
+      "open": "caaf600e6bda2e5655cd854c41e907ef1e96f0fb9e7f9df7f857148689766d23",
+      "claims": [
+        "3d6d61bd2e9bbde69d111cf7427a35964867fcad6e626777f1e7c1f9fdf8e745",
+        "c71987401a96d8c337b65a7b63bb7549a25d502d90633cd98fb4bae290e21f27",
+        "4fd9cd85c17bd4f76e2f3679eefcc0351f96ac8281591c57ce7670ce20797e33"
+      ]
+    },
+    {
+      "date": "2025-05-15",
+      "basket": "120500",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "fb91b94019e9a5d41d07c216379e6a7e40555f9a818da21928128eb4370661a6",
+        "a4f137243ab9c09fee52e394523c8fd9c5005735ef84e1281b162c01ecd33782",
+        "9b0fbc24110d5e10620c683dff10edd0f7a24261dfd40a229595f1d6c4fb7997"
+      ],
+      "settle": "75060d44f6d81d80448a081213b46e369e2b5d5c046fd821faba831849b52fda",
+      "amount": "44879421471",
+      "reason": "followed",
+      "open": "334cb44e7fcc28d87dfe2d090ee4a01c510b21baed958ec0c82dc19ec3fc6b35",
+      "claims": [
+        "feaf20ef57077720a3ff9fda49e61066562daa54fbd28b6af24d870da6ad1989",
+        "7056abaad564afec389da6db89e76c1b4fdd7c6db11fa1b57564b071c3f9c2f9",
+        "09e02018d86d121ef3def4c50b414ede2febe581dce3e6d991278d011e69e06c"
+      ]
+    },
+    {
+      "date": "2025-06-15",
+      "basket": "122643",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "592bbae4699227eb6d4dc4138bdf8980e72d289c4514353b266936499e955f8a",
+        "b1ceaab813b6f4b6c70814d6f4fe71131cc224e538354d1946de00ab51702c55",
+        "cfb72dfc5d171f873f979fdd202b5f216e905d04fa10ad99f9707b972f03efda"
+      ],
+      "settle": "1a26dab973e30aa22ad4a5b1ef9886a5e1323001a35222f69107f4130d26ee60",
+      "amount": "45677567531",
+      "reason": "followed",
+      "open": "cc3b15ebfebf0dd35434912fd04b462e91391ab3693e827f19548c5344bccc90",
+      "claims": [
+        "c89d39d6592f1384832f4d0b8bf30d561648cc176f98f79e70600c20445e725d",
+        "819f07b63b6f15ddbf7aa811628d3dbd70cd10567a7615265e759eebfb70d4e0",
+        "1b1f3a839cda3c9a4e49c504364ef443fed27a01fce1daf45381d50c593ec802"
+      ]
+    },
+    {
+      "date": "2025-07-15",
+      "basket": "120617",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "d60dd582d99ad6f1ceb2e7085654bf93866ea842a7835d4d047d06d6969be08d",
+        "a2a50720f12c02a23946afcb2aee2275dcbf0bd176ad8c2ba1ec90da61a91ef5",
+        "cc528567f1fa9024dce6a7ebab82bed5371b3c055e24ccf5628556b9afc1dcb5"
+      ],
+      "settle": "4f47593a57cc93d10348950fba2bd29400fd5cb14ca0965318c4664cefa60063",
+      "amount": "44922997341",
+      "reason": "followed",
+      "open": "0b7e8a14a0973d351019bb329223d4b640cf9156d5d6bfb1ee5bb88ed6efb48c",
+      "claims": [
+        "de258e1e180f758d8e7e1220c993c0cfb125b6aa40411a96870475cf171236cb",
+        "edc5d91532c760dc764b64cadddcafa69817c740cc07268d26847be5c95b4a98",
+        "c6861d9433fee988e7e01bd33e5c0bad65f4fcc68fbd6eff494fde013a02f5a8"
+      ]
+    },
+    {
+      "date": "2025-08-15",
+      "basket": "122290",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "df436f910cf541e3238fffac04eacea7efb2e8482e15fb5b7383a7195fad034b",
+        "7f9a46e720fbbf286d2dd85450245b56781240fff10b2d76c872fc2c93451aaa",
+        "a1c13692f3cb5c31e2c5faf8f6216cfde5b104ceea8da45ad458a6623e8512eb"
+      ],
+      "settle": "cccfe0337bbc4fcc1cadff645da75404a02b9a73d4c22970967f2cf55ddb6688",
+      "amount": "45546095035",
+      "reason": "followed",
+      "open": "ab61d16ee6609b63af24aeaf18c0e4283995dcc0a645d04e0386cb16c63499e6",
+      "claims": [
+        "44dffc5546a9de6f9b53443f4197c37292d602714e8f6f1dd05c9b686930cae0",
+        "ee9065f3e34d02c95a8a20aeebde147c000acd2304f2336ded98aacbfe70d4b2",
+        "4491df9f52f9cb03b1266ca9a1588c15bf60aa9ef9c8558924cc86217dba77c5"
+      ]
+    },
+    {
+      "date": "2025-09-15",
+      "basket": "123525",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "7bdc09977a14c9eca27ed35149f53d734a7fc8939bb4ab39c02be3eeb9dd9fcb",
+        "f7875b3bba11d91d8fbf5a69464778df76adf7fac495bbbf7d334c5dd1e63673",
+        "3c8f691e6bc515b1f9be06c24fdd323c1d824da998b94946d5137af090bfb115"
+      ],
+      "settle": "899e531a320463cb11dae5b8bd5befca21b226adc56bb0db33c4f496b7acdc6f",
+      "amount": "46006062549",
+      "reason": "followed",
+      "open": "9fa4199482aa5c828a84ea3dbd87984c59457236d69601eca81368bef341135e",
+      "claims": [
+        "69a3ab48b179e3a95e4a9def0299e49afc7ec17a74fe3c24dbdb1074e2e89498",
+        "361ab940fac10dbcb121b751cc45f8f5f3255c1879343231f2df83857bf8a6bc",
+        "4b1920b253a4b9defacc1bfa2da729a1f8e52289a28e16aca3bc756bb2519966"
+      ]
+    },
+    {
+      "date": "2025-10-15",
+      "basket": "124877",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "c06934b7948e3f474b9bfb37fddffd66a14ff70c652b09ef850dda02dfec390e",
+        "a51f83267013a77b7d033c39a655d9595f8655c558182eefe6327de193b9308b",
+        "bb108171570357ff2f89b32cf40eab2b55ebd96e558f42170a1e4d52e80b88f0"
+      ],
+      "settle": "bc2f6dff079ca4d72b80f8c3c9bf330464a33b9ef30e1e31a5a258b969eca10e",
+      "amount": "46509605934",
+      "reason": "followed",
+      "open": "bedcf584ad8d6f51ed198f8173b7c8109f06abc1c1b07ca16844489ab62a0719",
+      "claims": [
+        "291cc2e824c4114727821ac81c7187ae47e9a19c635d6df515457c04f8b82b6c",
+        "2721444a0f50dd5844b6fd9101e79fc9a18f97ffc8d056d3b4dc92505132ebd2",
+        "ba85eb5096ea9ad3795ef5d628261fa5807c1d08595b57ec88921dc30eca979e"
+      ]
+    },
+    {
+      "date": "2025-11-15",
+      "basket": "121377",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "d50029e794bc8948ff7c4121e914aa62c6864dbe0ba228d61abb6a6384724cd2",
+        "6b6d60001d7cde3b3889e47ac124dc263c4535f52395ef8411e7e6e5ecc3be29",
+        "f673321e04d888f9f8adefcd35251e0a216012755a44d57d0fb6b81c34e8974f"
+      ],
+      "settle": "ed7c9686a881abdeca2f64313a45bab041d44104f7c127fe2008991d75ea403b",
+      "amount": "45206054273",
+      "reason": "followed",
+      "open": "027717eed8675586695b8972c0cb7294e6745659fa233e8ee2f2438ddffc2166",
+      "claims": [
+        "fe75bab329cba269c40284903e124fd0c1984ad3f40ce4f9809ea9b2d4c7c60e",
+        "631a1a5ac140973d59999fd7d8238db53502d2dddc5c9c5e9817f37572e36101",
+        "efbbace9c2b0ca03f01a38e136fb106ea62b0234cdb21b08fa5e7c9889dec5ea"
+      ]
+    },
+    {
+      "date": "2025-12-15",
+      "basket": "120414",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "125c599f3bd0271e606c9188ba7a3c5b08f784857135f8cff829afabe1a75bc1",
+        "e46cdf14dddd82ff24271cdc5ba37b34801cab802973975565f21b2a9c7661e2",
+        "e2d1112fbe17fc169f1bd669a24b90af9ff4ee990996aa0a699b4959cd4edcbf"
+      ],
+      "settle": "7a5331620b2a202a055d972bc61a617ae254db7a94d0ef42a38c2e105e253ea7",
+      "amount": "44847391344",
+      "reason": "followed",
+      "open": "cdaacef8295d340301baea509d96ce7fa800739e8b9884629145910b324219ba",
+      "claims": [
+        "0f508d30fed17b9969ea2419f0a6ba38dcdcaf61a51009f3db7bf57474061885",
+        "6210d316ac91723a7cff30fe9d850ef14f2b7e7ffde8090d66dbd8214eabd94e",
+        "9fae28e1dbe8da3696d27c94e9af483668cf9a10251645932f019ee3abc61ae8"
+      ]
+    },
+    {
+      "date": "2026-01-15",
+      "basket": "117996",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "1e37b7610508126f2294be06d75929a5dfd9d52a497390706a2e68b4eaa1e430",
+        "0c60f521c0078d218c493de67e6ebaadc3804589b4ab8e4967f4b96c17b77cbd",
+        "911774e66a3e4f1b622a34c80215a02c18c39344e3ff4d96173d1d5d6d89656c"
+      ],
+      "settle": "26fd76375ed93bb1302cfdb9d0a65ed4f07fed556bc6464ed8975a7f08327627",
+      "amount": "43946823368",
+      "reason": "followed",
+      "open": "9fd5ed0adb841eb531d1c4848e344cc2e8e8c86c931c800e3221a7eed2362704",
+      "claims": [
+        "99d1d8dadc9222f1bfd7042439b1e9bf6874e1fba160597ed6d752ecb22a49d3",
+        "dc135d4afdcb27459e2b7025be033e95f5718b6d76645cb4eee14b9ea9ee8697",
+        "1d43aba4852a29136e7b6d99d0cea67c2b36ad18b7bb38c45e044b4c7c43b6af"
+      ]
+    },
+    {
+      "date": "2026-02-15",
+      "basket": "117499",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "036ccbccc20f4f41906f92012802cddb20d187b3c5589d38f0359409fcd129c1",
+        "004667688e5dc4cf01fd074868bc1165c3b6f48da9ff33ad1b374803320fc358",
+        "6a5c69663f613da2ea39c6354871f2c65133968f8414a890807d7ff18d4c7888"
+      ],
+      "settle": "aaab26319615044e317cc982ac21077d37d10d1bdfed3f381498edde24a460ea",
+      "amount": "43761719032",
+      "reason": "followed",
+      "open": "9da106adb83b2176658cc7eb95ae372d5fdfbd22d362c0c375a7ca5531ba3539",
+      "claims": [
+        "e6ae50b823d510f12417bb2d91f9759dbf0b461fbf42b19cb92bd6f960cd1ea9",
+        "7d12d5f9b67e4017b23c3a7f6d6bdf95f335ece75a7e553628ec0061530a849a",
+        "c5819f6b5227b63b5ecb08c86c2f29d8702f96c7f235164b764ba1b09bb9c2a6"
+      ]
+    },
+    {
+      "date": "2026-03-15",
+      "basket": "120805",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "d87bd25dc4d756e82ba4e9e376a7cbdf6f3921a71f819afb3ddfae9b26086f2e",
+        "d8fde39e3243b7ed4ee14e0382a647aedacbf14c7f9717c764dd51338753136a",
+        "95ad88dd5d0477c8347638a9577d219949381a5270d4cbd20bfea233c13e6ecf"
+      ],
+      "settle": "661c52cec9bfa5877fc327e9fc4b9ad11251d945514b1f5349677322d2f0fdd2",
+      "amount": "44993016687",
+      "reason": "followed",
+      "open": "09707c90c49222e25893e89992a4cbf05d14dc6f32d5d6655f32a35655a6230e",
+      "claims": [
+        "480590307db8a1732d8727978407a612550e2916ae3e8837880fe9ea768ffd5a",
+        "f66279f0b7848a2edd44fa6c89215fbbdf638e77e6b5f78b5abaa822b066348b",
+        "bce400dc4fcbc99486c31de7a17fb14973e122fece04b9e7dfa4d67400e628d1"
+      ]
+    },
+    {
+      "date": "2026-04-15",
+      "basket": "126819",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "da3c9b80f912196e9d3cbb79462d87d610f8ef858e512aad443bda25424be8d1",
+        "9cc22945912681c0b23f3f8153e8341b13c7b4406e5720cc01c29769fe1d718b",
+        "803113c7c10a6703b774a13e372a3155035f48a82aa1fdfac8b3a6edc728b7ca"
+      ],
+      "settle": "9fc392bd64fad1515eb72a43fc6c74ba8bebe66226d519893e0501087524735d",
+      "amount": "47232890884",
+      "reason": "followed",
+      "open": "d227c4fa5b0168570f91ab2d540ed9eec8fa70325ab67f422975c6353f0eb5a4",
+      "claims": [
+        "c1a5d3d16aa5157e7f0c4896d0d0430596c883127adb936a09aac21243347df7",
+        "2bb750f2e7b88522ef9b5f2e79454e7a47131c960ced5582a54f166922adc632",
+        "46b4dddf561703ee607f5d52b1ed35ff1c85dbf24f1b1ed426316365d73f4b4c"
+      ]
+    },
+    {
+      "date": "2026-05-15",
+      "basket": "129707",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "719358715b7352934d4a2f78db78158d9bb98188c025305b922e272ac4b6b7bf",
+        "281b0de81d4edc6992ce7b3a269a1155da9b69b867e4668f0b129089dda68f83",
+        "e4f83242283dae7ffbcd924d2e888e4306e3b83727730cd7c6bb39e2161869f7"
+      ],
+      "settle": "9b8f39337944d321b4a2ebcc858faf26bed21a745fe278ae2d295bf158794111",
+      "amount": "48308507226",
+      "reason": "followed",
+      "open": "6e36239295aba9787ecf606b56667b7155f54e7eafd33a1c384e6cc9e1f93a42",
+      "claims": [
+        "966fe6886fb537f9ea165f09991f1a1d8821af7142249a287b1651b95b97a4fa",
+        "2c10f02f0a648184508047cfac8b5accb30021c323573d1679407f92042dc684",
+        "cb9a9def0f01210fe8f04ef7832bf6bc010f73440b4a273bf81aec89c0e07717"
+      ]
+    },
+    {
+      "date": "2026-06-15",
+      "basket": "130790",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "ab547ded17bf040c11200cdbe03d97ebd55529e0dee1123829308eb96176b0c4",
+        "d887d7641a60d3f903249bef7420ba168f0d53bcd170b42fba2f504c96106c53",
+        "9462f3d4a85d11223cc2bde5ebb129f2c21a4d73ebf763154f7e58cf5eb997c8"
+      ],
+      "settle": "ae495cf37ae17f72f5e03aceff5cbc21ae5106a63f8d3c1952bf371a5851fb03",
+      "amount": "48711863354",
+      "reason": "followed",
+      "open": "f8d54fb376b09cb03dc8dc2481f4c4b0bce0228ea912d018dd409832786bcf95",
+      "claims": [
+        "33a932b0243f5517706d7a917f0bdd0c048ea051f0349fa9f5c71c708846ce5f",
+        "9dfc186bbc4e49e6bc981a1e52c697f68b1d642a5dc976e9bf33c5da9c69b3e6",
+        "bd18fc2413023e29d6d15ce9810527edc2b7226f8ccca9d682a2d410f281c3f2"
+      ]
+    },
+    {
+      "date": "2026-07-15",
+      "basket": "134491",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "dac7419fbfd54709161b8f37589af056e44cb614f93bfe3d8a466f4a105246da",
+        "606f8127efd2ea573a8b0f25ab949a0169ea14b10405bcd0cc9c4a2d305b3545",
+        "16a0c725e520c856efb32e1df263e6566200379a8e26888ec856d008f3eb1528"
+      ],
+      "settle": "29a32227490d38da0657826a893e2c93fa40293a2c2f5dfd16a29feec17bf93c",
+      "amount": "50090276125",
+      "reason": "followed",
+      "open": "e3282b556ac87dea558e18cede39ad8d1d624ddc2da6036fbebc89b6c820c88d",
+      "claims": [
+        "9b40c48a95c79c58bc349b24ee31e122b8dea1944ec5e5c22fed3e4fa39c3c91",
+        "e6bbd9d6b12c858c5518898449915147449825be9bb394fa7ace41f6a79490f2",
+        "d3383b7c4a13189d94473f522459aa5b4917b6df0e8c774cc69f50b70d358fb2"
+      ]
+    },
+    {
+      "date": "2026-08-15",
+      "basket": "135102",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "19dbdae216ad40b0b35154becfe275f87fc1b22a5d8a1ba43133f04dee5d42b8",
+        "d580e530abad5ba106a5d970ca47f2d00ff12f9b710d648afa2e417f94155995",
+        "cf81a9a8dd51d62882442481addcd5709e9a778fcc270a0a08d58e150473c4d6"
+      ],
+      "settle": "673739db76cb8888511cd651ec5a329dc70137f23521ef6a138b39d88d359ffe",
+      "amount": "50317839001",
+      "reason": "followed",
+      "open": "b6fd22ea834b167124260c3f526b07603c6a12266771942967d10dce686200ba",
+      "claims": [
+        "6c669a159e4aa3c4f555c43eaa51f5c347d65ffbf46ec3e542984fd7dce3dd1e",
+        "2ae3ae66cb500046a2b55bc7bd004a415bf10e4aeaab5cebd478251e98f2f7d7",
+        "ba5ab968517759fde0c60590ace5eb09ac4e05443ec7d365a4cf648207afd892"
+      ]
+    },
+    {
+      "date": "2026-09-15",
+      "basket": "136310",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "26e286681a90105535b38a2927b1ca12d7c56db0fd4e55509642919967934e18",
+        "212cb6e0cc325c124283ecdc80fb22edb4ed65fee74dde334830f1547ba7663e",
+        "6a605bd0d799b90508c9072644649bc698f7020ab09011e84fe9f68ff46a2ca9"
+      ],
+      "settle": "09ab52fbe56614310cf07a3e7d263367532c1f0a26c92df8f3d8332758c9d5b4",
+      "amount": "50767750545",
+      "reason": "followed",
+      "open": "84e716c55b47f862a4dc17aa6df3c426a19458c3ea08dd612ae20552731bae24",
+      "claims": [
+        "41bc4ca571ecca912401c46c03452c23306d758d58ab95990a639b1bb187b021",
+        "e108c69d76c1604c49fa522d7f8008b9ea90aac57d081a2b46c5abcff47ecd67",
+        "e3fb5ff3e68ea431dbfcf5b5f9386d0c295615a5a61ba64f3fc80ad45ecfd653"
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "basket": "136958",
+      "items": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "reports": [
+        "dc858c08b9a697e8a991d0cb83091b811ab1f369ec3ede78e2855e618e80b7b8",
+        "f64032c670aef629dca65ab694854fb116a1922d74fb3a687902492f749a53ce",
+        "4007c9632903b0d581c68de6b97700dc4634bd5b2d9a77bb07ce86ef72787118"
+      ],
+      "settle": "6e9ffc7dc6016f405dd90c4b468e2bdc447d6e6a79a5919d8a846b90f5633b3b",
+      "amount": "51009093824",
+      "reason": "followed",
+      "open": "db4011d77297f4104f2e6568e9f85a4d8c5ed5e46e0bba208eb8dbcd39abb1d9",
+      "claims": [
+        "6c0067b3227b419ab2690b259de03dcc0c3fd1b1d16befd0c03fa49ce7fe4d8b",
+        "c5637ba501c36565b2d270a0988bbba1d06f2b57a2ba9a505e06dbb4d0ff0788",
+        "e42aac0c3d287062e1879f94a7cf9ba408560767b40d4127193148767858a2a7"
+      ]
+    }
+  ],
+  "token": {
+    "id": "CB2GO6RP2JNGQ2AXMOC4SEDOYUOEJN66LAKIB5XWAXCWYHPFEAA4WS42",
+    "code": "tUAH",
+    "issuer": "GCD26GKCJCMVXLWSR5W7OBP2JX5AEGHWWTBT6XUMZVBDUBSOC2BHU4YB"
+  },
+  "stipend": {
+    "id": "CBZALFSA6FUVIQF2TH7LUJMS23UFA27NME6RQ4UYZJNTDJBX3P2KKJ5G",
+    "deploy": "2ff3ca79fb2762fb9b8e14bf8005e026cebaccc5eb4c98c770571a18b82619d2",
+    "wasm": "f25a6db347c667cada2699fe32c47d868038dc69b6b7e24559b018dab6990c49",
+    "programme": 0,
+    "create": "ab0327045ff3586dc254dcec08ef572e42f63db408392ddb059e21718cf1449c",
+    "recipients": [
+      "GDRI6BINGQDKA2YQUZ3WXQPBL3IMLIZQILUZ3HCNKKW7M2MKSPF7TDSP",
+      "GCIQTLVYJPW3BQDK4FNCRNSHURSDYQ7PATSK7NFLBNPPK7KZLNTSJWEI",
+      "GCTKXSXJLW7BHXUC4OK2QCTWHKW4D24WCX3LTJEGBJVTF33CTKIVAYGA"
+    ],
+    "close": "5a24dbc37f28bba430e488012080fb386e36909a938ed347ffd6d6317b68efd0",
+    "refund": "1157115881646"
+  },
+  "finished": "2026-12-28T11:17:13.486Z"
+}

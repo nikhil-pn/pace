@@ -312,5 +312,8 @@ await refused(
 record.finished = new Date().toISOString();
 saveRecord(recordFile("attacks"), record);
 const broken = record.attacks.filter((attack) => !attack.held).length;
-console.log(`\n${record.attacks.length} attempts, ${broken} worked`);
+// One entry is the accounting check, not an attack.
+console.log(
+  `\n${record.attacks.length - 1} attacks and the accounting check: ${broken} problems`,
+);
 process.exitCode = broken ? 1 : 0;

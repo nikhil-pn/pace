@@ -14,7 +14,8 @@ const DAY: u64 = 86_400;
 const MONTH: u64 = 30 * DAY;
 const T0: u64 = 19_737 * DAY;
 const GRACE: u64 = 7 * DAY;
-const BASE: i128 = 3_600_0000000;
+const UNIT: i128 = 10_000_000; // 7 decimals
+const BASE: i128 = 3_600 * UNIT;
 
 struct Setup {
     env: Env,
@@ -64,7 +65,7 @@ impl Setup {
         let issuer = Address::generate(&env);
         let asset = env.register_stellar_asset_contract_v2(issuer).address();
         let mint = StellarAssetClient::new(&env, &asset);
-        mint.mint(&funder, &1_000_000_0000000);
+        mint.mint(&funder, &(1_000_000 * UNIT));
         Setup {
             token: TokenClient::new(&env, &asset),
             env,
@@ -440,7 +441,7 @@ fn the_largest_programme_fits_in_one_transaction() {
     for n in 0..u64::from(MAX_PAYDAYS) {
         terms.paydays.push_back(day(n));
     }
-    // The test environment enforces the network's CPU and memory limits.
+    // soroban-sdk enforces mainnet's per-transaction limits in tests.
     let id = s.stipend.create(&terms, &(BASE * 100));
     s.price(0, 1_000);
     s.stipend.open(&id);

@@ -32,7 +32,7 @@ export const saveRecord = (url, record) =>
   writeFile(url, `${JSON.stringify(record, null, 2)}\n`);
 
 /** Test keys of a run, kept in the git-ignored `.keys` folder. */
-function saveKeys(label, keys) {
+export function saveKeys(label, keys) {
   const lines = Object.entries(keys).map(
     ([role, k]) => `${role} ${k.publicKey()} ${k.secret()}`,
   );
@@ -114,6 +114,7 @@ export async function setUp(dataset, rounds, log) {
       ceiling: tokens(ceiling),
       max_step_bps: maxStepBps,
       grace: 7n * 86_400n,
+      max_price_age: 0n, // our feed answers for the exact payday
     },
     deposit: tokens(deposit),
   });

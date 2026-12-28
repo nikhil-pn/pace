@@ -17,6 +17,10 @@ mod types;
 
 #[cfg(test)]
 mod test;
+#[cfg(test)]
+mod test_any_oracle;
+#[cfg(test)]
+mod test_random;
 
 use soroban_sdk::{
     contract, contractclient, contractevent, contractimpl, token::TokenClient, Address, Env,
@@ -33,8 +37,9 @@ const MAX_PAYDAYS: u32 = 120;
 const TTL_TARGET: u32 = 90 * 17_280;
 const TTL_THRESHOLD: u32 = 60 * 17_280;
 
-/// The two calls a feed must answer. `price` is SEP-40; `settled` tells
-/// "refused" apart from "not decided yet".
+/// What a feed is asked. `price` is SEP-40 and enough on its own, so any standard
+/// oracle works. `settled` is optional: a feed that has it can say "refused"
+/// straight away, and one that lacks it is given the grace time instead.
 #[contractclient(name = "FeedClient")]
 pub trait PriceFeed {
     fn price(env: Env, asset: Asset, timestamp: u64) -> Option<PriceData>;
@@ -163,10 +168,7 @@ impl Stipend {
         }
 
         let feed = FeedClient::new(&env, &terms.feed);
-        let price = feed
-            .price(&terms.asset, &timestamp)
-            .map(|p| p.price)
-            .filter(|p| *p > 0);
+        let price = usable_price(&feed, &terms, timestamp);
         let (amount, reason) = match price {
             Some(price) => {
                 if state.start_price == 0 {
@@ -175,7 +177,9 @@ impl Stipend {
                 amount::follow(&terms, state.last_amount, state.start_price, price)
                     .ok_or(Error::BadAmount)?
             }
-            None if feed.settled(&timestamp) => (state.last_amount, Reason::FeedRefused),
+            None if matches!(feed.try_settled(&timestamp), Ok(Ok(true))) => {
+                (state.last_amount, Reason::FeedRefused)
+            }
             None if now
                 >= timestamp
                     .max(state.last_opened_at)
@@ -296,6 +300,20 @@ impl Stipend {
             .checked_mul(i128::from(terms.recipients.len()))?
             .checked_mul(i128::from(left))
     }
+}
+
+/// The feed's price for a payday, or `None` if it has none, fails, or answers with
+/// a price from the wrong time. A failing feed must not lock people's money.
+///
+/// The payday's own date is asked for, never "the latest", so whoever opens the
+/// payday cannot wait for a price they like. They cannot fake a failure either:
+/// the host does not let a contract catch a missing footprint or budget.
+fn usable_price(feed: &FeedClient, terms: &Terms, timestamp: u64) -> Option<i128> {
+    let Ok(Ok(Some(data))) = feed.try_price(&terms.asset, &timestamp) else {
+        return None;
+    };
+    let age = timestamp.checked_sub(data.timestamp)?;
+    (data.price > 0 && age <= terms.max_price_age).then_some(data.price)
 }
 
 fn valid(terms: &Terms) -> bool {

@@ -13,23 +13,23 @@ use soroban_sdk::{
 const DAY: u64 = 86_400;
 const MONTH: u64 = 30 * DAY;
 const T0: u64 = 19_737 * DAY;
-const GRACE: u64 = 7 * DAY;
-const UNIT: i128 = 10_000_000; // 7 decimals
-const BASE: i128 = 3_600 * UNIT;
+pub(crate) const GRACE: u64 = 7 * DAY;
+pub(crate) const UNIT: i128 = 10_000_000; // 7 decimals
+pub(crate) const BASE: i128 = 3_600 * UNIT;
 
-struct Setup {
-    env: Env,
-    stipend: StipendClient<'static>,
-    feed: RealFeed<'static>,
-    token: TokenClient<'static>,
-    mint: StellarAssetClient<'static>,
-    reporters: Vec<Address>,
-    funder: Address,
-    people: Vec<Address>,
+pub(crate) struct Setup {
+    pub(crate) env: Env,
+    pub(crate) stipend: StipendClient<'static>,
+    pub(crate) feed: RealFeed<'static>,
+    pub(crate) token: TokenClient<'static>,
+    pub(crate) mint: StellarAssetClient<'static>,
+    pub(crate) reporters: Vec<Address>,
+    pub(crate) funder: Address,
+    pub(crate) people: Vec<Address>,
 }
 
 impl Setup {
-    fn new() -> Self {
+    pub(crate) fn new() -> Self {
         let env = Env::default();
         env.mock_all_auths();
         env.ledger().set_timestamp(T0);
@@ -79,7 +79,7 @@ impl Setup {
     }
 
     /// Four monthly paydays; between 100% and 150% of base; 10% a step.
-    fn terms(&self) -> Terms {
+    pub(crate) fn terms(&self) -> Terms {
         Terms {
             funder: self.funder.clone(),
             token: self.token.address.clone(),
@@ -92,6 +92,7 @@ impl Setup {
             ceiling: BASE * 3 / 2,
             max_step_bps: 1_000,
             grace: GRACE,
+            max_price_age: 0, // Pace's own feed answers for the exact payday
         }
     }
 
@@ -104,7 +105,7 @@ impl Setup {
         self.quotes(n, [price; 3]);
     }
 
-    fn quotes(&self, n: u64, prices: [i128; 3]) {
+    pub(crate) fn quotes(&self, n: u64, prices: [i128; 3]) {
         let t = day(n);
         self.env.ledger().set_timestamp(t);
         for (reporter, price) in self.reporters.iter().zip(prices) {
@@ -113,12 +114,12 @@ impl Setup {
         self.feed.settle(&t);
     }
 
-    fn person(&self, i: u32) -> Address {
+    pub(crate) fn person(&self, i: u32) -> Address {
         self.people.get(i).unwrap()
     }
 }
 
-fn day(n: u64) -> u64 {
+pub(crate) fn day(n: u64) -> u64 {
     T0 + n * MONTH
 }
 

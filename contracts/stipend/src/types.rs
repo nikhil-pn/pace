@@ -37,6 +37,9 @@ pub struct Terms {
     pub max_step_bps: u32,
     /// Seconds to wait for a silent feed before paying the last amount again.
     pub grace: u64,
+    /// Oldest price a payday may use, in seconds before the payday. An older one
+    /// counts as no price.
+    pub max_price_age: u64,
 }
 
 /// Progress and money of one programme.
@@ -70,7 +73,7 @@ pub enum Reason {
     Ceiling = 3,
     /// The feed refused this round, so the last amount is paid again.
     FeedRefused = 4,
-    /// The feed never answered within `grace`, so the last amount is paid again.
+    /// No usable price came within `grace`, so the last amount is paid again.
     FeedSilent = 5,
 }
 

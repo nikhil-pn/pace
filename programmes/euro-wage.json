@@ -1,0 +1,14 @@
+{
+  "title": "A wage agreed in euros, paid in dollars",
+  "follows": "EUR",
+  "token": "tUSD",
+  "people": 3,
+  "paydays": 120,
+  "everyHours": 6,
+  "base": 1000,
+  "floor": 900,
+  "ceiling": 1100,
+  "maxStepPercent": 2,
+  "graceHours": 24,
+  "maxPriceAgeMinutes": 30
+}

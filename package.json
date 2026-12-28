@@ -16,7 +16,9 @@
     "build": "node scripts/build.mjs",
     "page": "node scripts/build.mjs --serve",
     "format": "prettier --write cli lib scripts web",
-    "lint": "prettier --check cli lib scripts web"
+    "lint": "prettier --check cli lib scripts web",
+    "live": "node cli/live.mjs",
+    "keeper": "node cli/keeper.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.4.0"

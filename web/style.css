@@ -315,7 +315,43 @@ summary {
   font-size: 0.94rem;
   font-weight: 600;
 }
+.send-form {
+  display: grid;
+  gap: 13px;
+  max-width: 68ch;
+  margin-block: 21px 13px;
+}
+.send-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.send-form select,
+.send-form button {
+  max-width: 260px;
+}
+.send-form textarea,
+.send pre {
+  font:
+    0.94rem/1.5 ui-monospace,
+    monospace;
+  overflow-x: auto;
+}
+.send-form textarea {
+  padding: 12px;
+  white-space: pre;
+  resize: vertical;
+}
+.send pre {
+  max-width: 68ch;
+  margin: 13px 0 0;
+  padding: 13px;
+  background: var(--surface);
+  border-radius: 13px;
+}
 input,
+textarea,
 select {
   font: 500 1.0625rem var(--body);
   color: var(--ink);
@@ -348,7 +384,7 @@ input:invalid {
 }
 .numbers {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 21px;
   margin: 21px 0 0;
 }
@@ -368,7 +404,7 @@ input:invalid {
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 34px;
   margin: 21px 0 0;
   padding: 0;
@@ -389,6 +425,7 @@ input:invalid {
 
 .try > p,
 #plan > p,
+.send > p,
 .why p,
 .second p,
 .limits ul {

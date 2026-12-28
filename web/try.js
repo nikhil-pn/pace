@@ -76,14 +76,17 @@ async function run({ stipend, symbol, name, amount, step }) {
       feed: live.REFLECTOR,
       asset: live.sepAsset(symbol),
       paydays,
-      recipients: [person.publicKey()],
       base: units(amount),
       floor: units(amount * 0.9),
       ceiling: units(amount * 1.1),
+      start_price: 0n,
+      trigger_bps: 0,
       max_step_bps: 500,
+      notice: 0,
       grace: 24n * HOUR,
       max_price_age: HOUR / 2n,
     },
+    people: [{ address: person.publicKey(), shares: 1 }],
     deposit: units(amount * 2.2),
   });
   const id = created.result;

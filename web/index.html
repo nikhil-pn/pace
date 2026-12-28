@@ -6,7 +6,7 @@
     <title>Pace: a cash stipend that keeps up with food prices</title>
     <meta
       name="description"
-      content="Two Stellar contracts that let a cash stipend follow the price of food, replayed on 34 real months of prices from Ukraine."
+      content="A cash payment on Stellar that follows the price of food by a rule the funder cannot quietly change. Replayed on 34 real months of prices from Ukraine."
     />
     <link rel="canonical" href="https://pace.exprmnts.fun/" />
     <meta
@@ -40,8 +40,9 @@
       <section class="intro">
         <h1>A cash stipend that keeps up with food prices</h1>
         <p class="lead">
-          Pace pays more when a basket of food costs more, inside limits the funder sets in
-          advance. When price sources disagree, it repeats the last amount and says why.
+          Pace raises a payment when food has become 5% dearer, by a rule agreed once and
+          kept by a contract. If the funder stops, people are still paid for the months of
+          notice they were promised.
         </p>
       </section>
 
@@ -121,8 +122,12 @@
           <label>Floor <input name="floor" type="number" min="1" value="3600" /></label>
           <label>Ceiling <input name="ceiling" type="number" min="1" value="5400" /></label>
           <label
+            >Change only from, %
+            <input name="trigger" type="number" min="0" max="100" value="5"
+          /></label>
+          <label
             >Most change a month, %
-            <input name="step" type="number" min="0" max="100" value="5"
+            <input name="step" type="number" min="0" max="100" value="10"
           /></label>
           <label
             >Sources may differ by, %
@@ -136,13 +141,38 @@
         </div>
       </section>
 
+      <section id="send" class="send">
+        <h2>Pay thousands of people by phone number</h2>
+        <p>
+          Aid agencies already deliver money with the open-source
+          <a href="https://stellar.org/products-and-tools/disbursement-platform"
+            >Stellar Disbursement Platform</a
+          >. Let its account be the only recipient on chain, with one share per person. Pace
+          fixes the amount and locks the money, and this makes the file the platform needs.
+          No phone number goes on chain, and your list stays in this browser.
+        </p>
+        <form id="send-form" class="send-form">
+          <label
+            >Payday
+            <select name="month"></select
+          ></label>
+          <label
+            >People, up to 10,000 lines
+            <textarea name="people" rows="5" spellcheck="false" required></textarea>
+          </label>
+          <button class="primary" type="submit">Make the payout file</button>
+        </form>
+        <div id="send-result" class="result" role="status"></div>
+      </section>
+
       <section id="check" class="check">
         <div>
           <h2>Check it without trusting this page</h2>
           <p>
             Your browser reads both contracts from the network, recomputes every median and
             every payout from the public price file, and compares. It also checks that the
-            deployed code is the code in the repository.
+            money reached each household, and that the deployed code is the code in the
+            repository.
           </p>
         </div>
         <div>
@@ -175,8 +205,15 @@
             <h3>The stipend follows</h3>
             <p>
               Everyone gets the base amount times the basket now, divided by the basket at
-              the start. It moves at most 5% a month and stays between the floor and the
-              ceiling.
+              the start, once for each person in the household. The amount moves only when
+              it is at least 5% off, by at most 10% a month, between a floor and a ceiling.
+            </p>
+          </li>
+          <li>
+            <h3>The promise holds</h3>
+            <p>
+              Ending the programme, or removing a household, starts two paydays later. The
+              money for those paydays is locked at the highest amount they could need.
             </p>
           </li>
         </ol>
@@ -202,9 +239,20 @@
           >
         </blockquote>
         <p>
-          Pace makes the revision part of the payment. The funder agrees to the rule and its
-          limits once. The contract says how much covers the worst case, and if the pot runs
-          short the payday waits until someone tops it up.
+          A
+          <a href="https://data.unhcr.org/fr/documents/download/103613"
+            >cash aid learning brief on inflation</a
+          >
+          adds the opposite problem: agencies "struggle with very frequent revisions", since
+          each one has to be approved and explained. The
+          <a
+            href="https://www.calpnetwork.org/wp-content/uploads/2023/12/gfsc_inflation_faq_final.pdf"
+            >Global Food Security Cluster</a
+          >
+          recommends "thresholds or triggers related to price increases", counted since the
+          last change. That is the rule in this contract. On the Ukraine prices, following
+          every movement would have meant 28 changes. With a 5% trigger it takes 6, and
+          people still get 96% of the extra money.
         </p>
       </section>
 
@@ -233,8 +281,8 @@
           </li>
           <li>The basket is an example, not an official one.</li>
           <li>
-            The funder can end a programme and take back money that is not yet promised.
-            Paydays already opened stay payable.
+            The notice protects people only as far as the pot reaches. If a funder stops
+            adding money, later paydays wait, and an ending programme shares what is left.
           </li>
           <li>
             Reporters are fixed when a feed is deployed. Two dishonest ones out of three

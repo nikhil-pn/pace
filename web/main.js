@@ -3,6 +3,7 @@ import { DATASETS, parseRounds } from "../lib/datasets.mjs";
 import { drawChart } from "./chart.js";
 import { byId, cents, element, fillTable, link, money, monthName, tokens } from "./page.js";
 import { showPlanner } from "./plan.js";
+import { enableSend } from "./send.js";
 import { enableRun, showLive } from "./try.js";
 
 const GOODS = {
@@ -18,7 +19,8 @@ const GOODS = {
 const WHY = {
   followed: "follows the basket",
   floor: "held at the floor, because the basket got cheaper",
-  "step limit": "held back by the monthly limit",
+  "below trigger": "stays the same, because food moved less than 5% from it",
+  "step limit": "moves by the most one month allows",
   ceiling: "held at the ceiling",
   "feed refused": "repeats the last amount, because the feed refused this month",
 };
@@ -44,9 +46,11 @@ function showUkraine({ dataset, record, rounds }) {
   const extra = Math.round(paid - fixed * amounts.length).toLocaleString("en");
   const first = Number(record.rounds[0].basket);
   const rise = Math.round((Number(record.rounds.at(-1).basket) / first - 1) * 100);
+  const changes = amounts.filter((a, i) => a !== (i ? amounts[i - 1] : fixed)).length;
   byId("chart-summary").textContent =
-    `The basket rose ${rise}%. Over ${amounts.length} months Pace paid each person ` +
-    `${extra} more than a fixed ${fixed.toLocaleString("en")} would have.`;
+    `The basket rose ${rise}%. In ${amounts.length} months Pace changed the payment only ` +
+    `${changes} times, and paid each person ${extra} more than a fixed ` +
+    `${fixed.toLocaleString("en")} would have.`;
 
   let current = record.rounds.findIndex((r) => r.reason === "feed refused");
   const mark = drawChart(byId("chart"), {
@@ -101,7 +105,9 @@ function showUkraine({ dataset, record, rounds }) {
       ...entry.reports.map((id, i) => link(`${dataset.sources[i]} report`, "tx", id)),
       link("Feed verdict", "tx", entry.settle),
       link("Payday", "tx", entry.open),
-      ...entry.claims.map((id, i) => link(`Payment ${i + 1}`, "tx", id)),
+      ...entry.claims.map((id, i) =>
+        link(`Household of ${dataset.stipend.households[i]}`, "tx", id),
+      ),
     );
   }
   byId("previous").addEventListener("click", () => show(current - 1));
@@ -202,6 +208,7 @@ function whenNear(node, action) {
 const ukraine = await load("ukraine");
 showUkraine(ukraine);
 showPlanner(ukraine);
+enableSend(ukraine);
 const kochi = await load("kochi");
 showKochi(kochi);
 enableCheck([ukraine, kochi]);

@@ -37,6 +37,7 @@ export function showPlanner({ dataset, rounds }) {
         floor: units(floor),
         ceiling: units(ceiling),
         maxStepBps: Math.round(value("step") * 100),
+        triggerBps: Math.round(value("trigger") * 100),
       },
       baskets,
     );
@@ -45,9 +46,16 @@ export function showPlanner({ dataset, rounds }) {
     const total = amounts.reduce((sum, amount) => sum + amount, 0) * people;
     const first = Number(baskets.find((basket) => basket > 0n) ?? 0);
     const lastBasket = Number(baskets.findLast((basket) => basket > 0n) ?? 0);
+    const changes = amounts.filter((a, i) => a !== (i ? amounts[i - 1] : base)).length;
     const refused = baskets.filter((basket) => basket === 0n).length;
     const keeps = (amount) =>
       first ? `${Math.round((amount / base / (lastBasket / first)) * 100)}%` : "unknown";
+
+    // Food each payment buys, against the first month, where the feed has a price.
+    const covers = baskets
+      .map((basket, i) => (amounts[i] / base) * (first / Number(basket || 1n)))
+      .filter((_, i) => baskets[i] > 0n);
+    const worst = Math.min(1, ...covers);
 
     const numbers = [
       ["Total for everyone", whole(total)],
@@ -55,6 +63,8 @@ export function showPlanner({ dataset, rounds }) {
       ["Deposit that can never run short", whole(ceiling * people * rounds.length)],
       ["Food the last payment buys, against the first", keeps(amounts.at(-1))],
       ["The same with a fixed payment", keeps(base)],
+      ["Food it buys in the worst month", `${Math.round(worst * 100)}%`],
+      ["Times the amount changes", String(changes)],
       ["Months the feed refuses", String(refused)],
     ];
     byId("plan-numbers").replaceChildren(

@@ -164,8 +164,10 @@ usable price comes, `open` repeats the last amount after a grace period. If the 
 low, `open` waits until someone adds money. `worst_case` tells the funder how much can never
 run short, and `guaranteed` tells everyone how much the funder cannot take back.
 
-**Keeper.** Anyone may call `open` and `claim`, so a [scheduled job](.github/workflows/keeper.yml)
-without any secret key runs the live programme.
+**Keeper.** Anyone may call `open` and `claim`, so the live
+programme needs no secret key: `npm run keeper` opens what is due and pays everyone. A
+[GitHub job](.github/workflows/keeper.yml) does the same. It is scheduled twice an hour, but up
+to 29 December GitHub had not started it on schedule, so we started it by hand.
 
 [docs/DESIGN.md](docs/DESIGN.md) explains the choices, and [docs/ATTACKS.md](docs/ATTACKS.md)
 lists what we tried against them, including two attacks that worked on our first version.

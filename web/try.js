@@ -16,7 +16,7 @@ const time = (seconds) =>
 const wasm = async (name) =>
   new Uint8Array(await (await fetch(`wasm/${name}.wasm`)).arrayBuffer());
 
-/** The programme that a scheduled job keeps going. */
+/** The programme whose paydays anyone can open. */
 export async function showLive() {
   const summary = byId("live-summary");
   try {

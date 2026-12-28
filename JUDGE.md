@@ -32,7 +32,7 @@ testnet: scripts retry, and a slow connection makes them slower.
 | The replay uses real prices | `data/build_ukraine.py` cuts `data/ukraine.csv` out of the public file of the World Food Programme |
 | 34 months, 2 refused, 6 changes of the amount | `npm run verify`, or the table on the page |
 | The money reached the households | `npm run verify` reads their token balances |
-| A programme follows a live oracle and runs without us | [`deployments/live.json`](deployments/live.json), the [scheduled job](.github/workflows/keeper.yml), and its runs under Actions |
+| A programme follows a live oracle, and anyone can open its paydays | [`deployments/live.json`](deployments/live.json), then `npm run keeper`: it opens what is due and needs no key |
 | A funder who leaves still pays the notice | `npm run attack`, or [the recorded run](docs/ATTACKS.md) |
 | The Stellar Disbursement Platform accepts our payout files | [docs/DISBURSEMENT.md](docs/DISBURSEMENT.md) has the test to run against its code |
 | The contracts are tested | `cargo test` (Rust 1.96) |

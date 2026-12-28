@@ -166,8 +166,8 @@ run short, and `guaranteed` tells everyone how much the funder cannot take back.
 
 **Keeper.** Anyone may call `open` and `claim`, so the live
 programme needs no secret key: `npm run keeper` opens what is due and pays everyone. A
-[GitHub job](.github/workflows/keeper.yml) does the same. It is scheduled twice an hour, but up
-to 29 December GitHub had not started it on schedule, so we started it by hand.
+timer on our own machine runs it after every payday. If that machine stops, anyone can run the
+same command.
 
 [docs/DESIGN.md](docs/DESIGN.md) explains the choices, and [docs/ATTACKS.md](docs/ATTACKS.md)
 lists what we tried against them, including two attacks that worked on our first version.

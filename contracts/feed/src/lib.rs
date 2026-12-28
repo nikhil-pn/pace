@@ -97,7 +97,7 @@ impl Feed {
         if !config.reporters.contains(&reporter) {
             return Err(Error::NotReporter);
         }
-        if timestamp == 0 || timestamp % config.resolution != 0 {
+        if timestamp == 0 || !timestamp.is_multiple_of(config.resolution) {
             return Err(Error::BadTimestamp);
         }
         let now = env.ledger().timestamp();

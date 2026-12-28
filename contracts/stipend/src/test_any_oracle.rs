@@ -137,7 +137,7 @@ fn an_absurd_first_price_does_not_become_the_start() {
 }
 
 #[test]
-fn a_price_of_zero_counts_as_no_price() {
+fn a_price_that_falls_to_zero_does_not_cut_the_amount() {
     let p = Plain::new();
     p.open(0, 0, Mood::Quotes(1_000, 0)).unwrap();
     assert_eq!(p.open(1, 0, Mood::Quotes(0, 0)), Err(Error::FeedPending));

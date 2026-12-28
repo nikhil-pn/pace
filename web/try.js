@@ -28,7 +28,8 @@ export async function showLive() {
     const next = terms.paydays[paydays.length];
     summary.textContent =
       `${plan.people} people are paid ${plan.base.toLocaleString("en")} test dollars, ` +
-      `adjusted to the euro, every ${plan.everyHours} hours. ${paydays.length} paydays so far. ` +
+      `adjusted to the euro, every ${plan.everyHours} hours. ` +
+      `Paydays so far: ${paydays.length}. ` +
       (checkAmounts(programme) ? "Every amount is what the rule says. " : "") +
       (next ? `Next: ${time(next)} UTC.` : "Finished.");
     fillTable(

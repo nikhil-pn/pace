@@ -10,7 +10,7 @@
     "demo": "node cli/demo.mjs",
     "verify": "node cli/verify.mjs",
     "replay": "node cli/replay.mjs",
-    "test": "node --test \"cli/*.test.mjs\""
+    "test": "node --test \"lib/*.test.mjs\""
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.4.0"

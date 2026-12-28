@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // The one command: deploys fresh contracts on testnet, replays the first year of
 // real prices, pays three people every month, then verifies the result.
-import { DATASETS, loadRounds } from "./datasets.mjs";
+import { DATASETS } from "../lib/datasets.mjs";
+import { loadRounds, recordFile } from "./files.mjs";
 import { describe, replay, saveRecord, setUp } from "./run.mjs";
-import { explorer } from "./stellar.mjs";
+import { explorer } from "../lib/stellar.mjs";
 import { verify } from "./verify.mjs";
 
 const MONTHS = 12;
-const RECORD = new URL("../deployments/my-demo.json", import.meta.url);
+const RECORD = recordFile("my-demo");
 
 const dataset = DATASETS.ukraine;
 const rounds = loadRounds(dataset).slice(0, MONTHS);

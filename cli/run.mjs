@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 
 import { Keypair } from "@stellar/stellar-sdk";
 
-import { REASONS, VERDICTS } from "./compute.mjs";
-import { TOKEN_UNIT, feedConfig } from "./datasets.mjs";
+import { REASONS, VERDICTS } from "../lib/compute.mjs";
+import { TOKEN_UNIT, feedConfig } from "../lib/datasets.mjs";
 import {
   connect,
   createAccounts,
@@ -15,7 +15,8 @@ import {
   issueToken,
   send,
   uploadWasm,
-} from "./stellar.mjs";
+} from "../lib/stellar.mjs";
+import { WASM } from "./files.mjs";
 
 const RECIPIENTS = 3;
 const TOKEN_CODE = "tUAH"; // a worthless test currency, issued per run
@@ -61,7 +62,7 @@ export async function setUp(dataset, rounds, log) {
   await createAccounts(treasury, everyone, "500");
   log(`accounts ready (${everyone.length + 1}, funded by Friendbot)`);
 
-  const feedHash = await uploadWasm(treasury, "pace_feed");
+  const feedHash = await uploadWasm(treasury, WASM.feed);
   const config = feedConfig(
     dataset,
     reporters.map((k) => k.publicKey()),
@@ -92,11 +93,11 @@ export async function setUp(dataset, rounds, log) {
     deposit.toString(),
   );
   log(`token     ${token} (${TOKEN_CODE}, a test currency)`);
-  const stipendHash = await uploadWasm(treasury, "pace_stipend");
+  const stipendHash = await uploadWasm(treasury, WASM.stipend);
   const stipend = await deploy(treasury, stipendHash, null);
   log(`stipend   ${stipend.id}`);
 
-  const created = await send(connect(stipend.id, "pace_stipend", funder), "create", {
+  const created = await send(connect(stipend.id, WASM.stipend, funder), "create", {
     terms: {
       funder: funder.publicKey(),
       token,
@@ -130,8 +131,8 @@ export async function setUp(dataset, rounds, log) {
  * a time, and the accounts work side by side, like a production line.
  */
 export async function replay(dataset, rounds, { actors, record }, onRound) {
-  const feedAs = (k) => connect(record.feed.id, "pace_feed", k);
-  const stipendAs = (k) => connect(record.stipend.id, "pace_stipend", k);
+  const feedAs = (k) => connect(record.feed.id, WASM.feed, k);
+  const stipendAs = (k) => connect(record.stipend.id, WASM.stipend, k);
 
   /** One worker that handles rounds in order, waiting for `inputs` first. */
   const line = (inputs, work) => {

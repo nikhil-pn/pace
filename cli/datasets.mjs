@@ -6,6 +6,7 @@ export const TOKEN_UNIT = 10_000_000n; // Stellar assets have 7 decimals
 
 export const DATASETS = {
   ukraine: {
+    name: "ukraine",
     title: "Ukraine, monthly, three cities",
     file: new URL("../data/ukraine.csv", import.meta.url),
     sources: ["Kyiv", "Lviv", "Odesa"],
@@ -26,6 +27,7 @@ export const DATASETS = {
     stipend: { base: 3_600, floor: 3_600, ceiling: 5_400, maxStepBps: 500 },
   },
   kochi: {
+    name: "kochi",
     title: "Kochi, India, weekly, three grocery apps",
     file: new URL("../data/kochi.csv", import.meta.url),
     sources: ["App A", "App B", "App C"],

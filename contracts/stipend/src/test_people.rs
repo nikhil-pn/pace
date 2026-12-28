@@ -3,7 +3,7 @@
 use super::test::{Setup, BASE, UNIT};
 use super::*;
 use soroban_sdk::{
-    testutils::{storage::Persistent as _, Address as _},
+    testutils::{storage::Persistent as _, Address as _, Ledger as _},
     vec,
 };
 
@@ -274,4 +274,18 @@ fn a_programme_is_kept_for_at_least_ninety_days() {
         s.env.storage().persistent().get_ttl(&Key::Terms(id))
     });
     assert_eq!(ttl, 90 * 24 * 60 * 60 / 5);
+}
+
+#[test]
+fn using_a_programme_in_time_keeps_it_for_another_ninety_days() {
+    let s = Setup::new();
+    let id = s.create(0);
+    s.env
+        .ledger()
+        .with_mut(|l| l.sequence_number += 40 * 17_280);
+    s.stipend.fund(&id, &s.funder, &UNIT);
+    let ttl = s.env.as_contract(&s.stipend.address, || {
+        s.env.storage().persistent().get_ttl(&Key::Terms(id))
+    });
+    assert_eq!(ttl, 90 * 17_280);
 }

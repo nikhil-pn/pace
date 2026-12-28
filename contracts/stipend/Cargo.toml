@@ -1,0 +1,18 @@
+[package]
+name = "pace-stipend"
+description = "Recurring payouts that follow a SEP-40 price index inside limits the funder sets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+pace-feed = { path = "../feed" }

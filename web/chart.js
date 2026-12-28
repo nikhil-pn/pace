@@ -2,6 +2,7 @@
 // marks for refused rounds, and a crosshair for pointer and keyboard.
 
 const SVG = "http://www.w3.org/2000/svg";
+const observers = new WeakMap();
 const PAD = { top: 26, right: 64, bottom: 30, left: 52 };
 
 function add(parent, tag, attributes = {}, text) {
@@ -190,10 +191,13 @@ export function drawChart(host, { points, ticks, reference, label, onSelect }) {
 
   draw();
   let drawn = host.clientWidth;
-  new ResizeObserver(() => {
+  observers.get(host)?.disconnect(); // drawing again replaces the old chart
+  const observer = new ResizeObserver(() => {
     if (host.clientWidth === drawn) return;
     drawn = host.clientWidth;
     draw();
-  }).observe(host);
+  });
+  observer.observe(host);
+  observers.set(host, observer);
   return mark;
 }

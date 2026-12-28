@@ -1,0 +1,25 @@
+{
+  "network": "testnet",
+  "started": "2026-12-28T13:41:13.422Z",
+  "stipend": "CA6CY3JX323SGHIXQ6UWLSIQTOWNXIWBIBPMTAWB6EDNW6KGODFC7YVC",
+  "id": 1,
+  "create": "2efba1851a7cbb0cd6499cb017a4e2aa40e09578c7423fca150e0d55be323296",
+  "token": {
+    "id": "CDF2ZAO22YEHOVUBVMUV6LLLFIH34J2GHP6EY77MHZLHYE2DYFWH5OQ3",
+    "code": "tUSD"
+  },
+  "plan": {
+    "title": "A wage agreed in euros, paid in dollars",
+    "follows": "EUR",
+    "token": "tUSD",
+    "people": 3,
+    "paydays": 120,
+    "everyHours": 6,
+    "base": 1000,
+    "floor": 900,
+    "ceiling": 1100,
+    "maxStepPercent": 2,
+    "graceHours": 24,
+    "maxPriceAgeMinutes": 30
+  }
+}

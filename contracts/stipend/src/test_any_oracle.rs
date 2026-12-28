@@ -56,7 +56,7 @@ impl Plain {
         terms.feed = oracle.address.clone();
         terms.asset = Asset::Other(symbol_short!("EUR"));
         terms.max_price_age = MAX_AGE;
-        let id = s.stipend.create(&terms, &(BASE * 12));
+        let id = s.create_with(&terms, BASE * 12);
         Plain { s, oracle, id }
     }
 
@@ -116,11 +116,22 @@ fn a_missing_or_crashing_oracle_delays_people_but_never_locks_their_money() {
 }
 
 #[test]
-fn an_absurd_price_fails_cleanly_and_moves_no_money() {
+fn an_absurd_price_counts_as_no_price_and_cannot_block_a_payday() {
     let p = Plain::new();
     p.open(0, 0, Mood::Quotes(1, 0)).unwrap();
     let before = p.s.stipend.state(&p.id);
-    let answer = p.open(1, 0, Mood::Quotes(i128::MAX, 0));
-    assert_eq!(answer, Err(Error::BadAmount));
+    let absurd = Mood::Quotes(i128::MAX, 0);
+    assert_eq!(p.open(1, 0, absurd.clone()), Err(Error::FeedPending));
     assert_eq!(p.s.stipend.state(&p.id), before);
+    let payday = p.open(1, GRACE, absurd).unwrap();
+    assert_eq!((payday.amount, payday.price), (BASE, 0));
+    assert_eq!(payday.reason, Reason::FeedSilent);
+    assert_eq!(p.s.stipend.state(&p.id).unwrap().start_price, 1);
+}
+
+#[test]
+fn an_absurd_first_price_does_not_become_the_start() {
+    let p = Plain::new();
+    p.open(0, GRACE, Mood::Quotes(i128::MAX, 0)).unwrap();
+    assert_eq!(p.s.stipend.state(&p.id).unwrap().start_price, 0);
 }

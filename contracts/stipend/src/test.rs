@@ -86,22 +86,37 @@ impl Setup {
             feed: self.feed.address.clone(),
             asset: Asset::Other(symbol_short!("BASKET")),
             paydays: vec![&self.env, day(0), day(1), day(2), day(3)],
-            recipients: self.people.clone(),
             base: BASE,
             floor: BASE,
             ceiling: BASE * 3 / 2,
+            start_price: 0,
+            trigger_bps: 0,
             max_step_bps: 1_000,
+            notice: 0,
             grace: GRACE,
             max_price_age: 0, // Pace's own feed answers for the exact payday
         }
     }
 
-    fn create(&self, deposit: i128) -> u32 {
-        self.stipend.create(&self.terms(), &deposit)
+    /// One share for each of the two people.
+    pub(crate) fn singles(&self) -> Vec<Person> {
+        let mut list = Vec::new(&self.env);
+        for address in self.people.iter() {
+            list.push_back(Person { address, shares: 1 });
+        }
+        list
+    }
+
+    pub(crate) fn create(&self, deposit: i128) -> u32 {
+        self.create_with(&self.terms(), deposit)
+    }
+
+    pub(crate) fn create_with(&self, terms: &Terms, deposit: i128) -> u32 {
+        self.stipend.create(terms, &self.singles(), &deposit)
     }
 
     /// Moves to payday `n` and settles the feed there at this price.
-    fn price(&self, n: u64, price: i128) {
+    pub(crate) fn price(&self, n: u64, price: i128) {
         self.quotes(n, [price; 3]);
     }
 
@@ -165,7 +180,7 @@ fn never_pays_above_the_ceiling_or_below_the_floor() {
     let s = Setup::new();
     let mut terms = s.terms();
     terms.max_step_bps = 100_000;
-    let id = s.stipend.create(&terms, &(BASE * 12));
+    let id = s.create_with(&terms, BASE * 12);
     s.price(0, 1_000);
     s.stipend.open(&id);
     s.price(1, 9_000);
@@ -192,6 +207,7 @@ fn a_refused_round_pays_the_last_amount_again_and_says_why() {
             id,
             payday: 2,
             amount: BASE * 105 / 100,
+            shares: 2,
             price: 0,
             reason: Reason::FeedRefused,
         }
@@ -311,12 +327,12 @@ fn closing_returns_only_unpromised_money() {
     s.stipend.claim(&id, &0, &s.person(0));
     s.stipend.claim(&id, &0, &s.person(1));
     assert_eq!(s.token.balance(&s.stipend.address), 0);
-    assert_eq!(s.stipend.try_open(&id), Err(Ok(Error::Closed)));
-    assert_eq!(s.stipend.try_close(&id), Err(Ok(Error::Closed)));
+    assert_eq!(s.stipend.try_open(&id), Err(Ok(Error::Finished)));
     assert_eq!(
         s.stipend.try_fund(&id, &s.funder, &1),
-        Err(Ok(Error::Closed))
+        Err(Ok(Error::Finished))
     );
+    assert_eq!(s.stipend.close(&id), 0);
 }
 
 #[test]
@@ -325,14 +341,17 @@ fn only_the_funder_can_close() {
     let id = s.create(BASE * 12);
     s.env.set_auths(&[]);
     assert!(s.stipend.try_close(&id).is_err());
-    assert!(!s.stipend.state(&id).unwrap().closed);
+    assert!(!s.stipend.state(&id).unwrap().closing);
 }
 
 #[test]
 fn nobody_can_create_a_programme_with_someone_elses_money() {
     let s = Setup::new();
     s.env.set_auths(&[]);
-    assert!(s.stipend.try_create(&s.terms(), &BASE).is_err());
+    assert!(s
+        .stipend
+        .try_create(&s.terms(), &s.singles(), &BASE)
+        .is_err());
     assert_eq!(s.stipend.count(), 0);
 }
 
@@ -367,7 +386,7 @@ fn worst_case_deposit_is_enough_whatever_prices_do() {
     let s = Setup::new();
     let mut terms = s.terms();
     terms.max_step_bps = 1_000_000;
-    let id = s.stipend.create(&terms, &(BASE * 12));
+    let id = s.create_with(&terms, BASE * 12);
     for (n, price) in [1_i128, 1_000_000, 3, 999_999].into_iter().enumerate() {
         s.price(n as u64, price);
         s.stipend.open(&id);
@@ -387,21 +406,22 @@ fn bad_terms_are_rejected() {
         let mut terms = s.terms();
         change(&mut terms);
         assert_eq!(
-            s.stipend.try_create(&terms, &0),
+            s.stipend.try_create(&terms, &s.singles(), &0),
             Err(Ok(Error::BadTerms)),
             "{terms:?}"
         );
     };
-    reject(&|t| t.recipients = Vec::new(&s.env));
-    reject(&|t| t.recipients.push_back(s.person(0)));
     reject(&|t| t.paydays = Vec::new(&s.env));
     reject(&|t| t.paydays = vec![&s.env, day(1), day(0)]);
     reject(&|t| t.paydays = vec![&s.env, day(1), day(1)]);
     reject(&|t| t.floor = 0);
     reject(&|t| t.floor = t.base + 1);
     reject(&|t| t.ceiling = t.base - 1);
+    reject(&|t| t.ceiling = i128::MAX);
+    reject(&|t| t.start_price = -1);
+    reject(&|t| t.notice = 5);
     assert_eq!(
-        s.stipend.try_create(&s.terms(), &-1),
+        s.stipend.try_create(&s.terms(), &s.singles(), &-1),
         Err(Ok(Error::BadAmount))
     );
 }
@@ -423,7 +443,7 @@ fn a_single_item_can_be_followed_instead_of_the_basket() {
     let s = Setup::new();
     let mut terms = s.terms();
     terms.asset = Asset::Other(Symbol::new(&s.env, "BREAD"));
-    let id = s.stipend.create(&terms, &(BASE * 12));
+    let id = s.create_with(&terms, BASE * 12);
     s.price(0, 1_000);
     s.stipend.open(&id);
     s.price(1, 1_020);
@@ -431,21 +451,127 @@ fn a_single_item_can_be_followed_instead_of_the_basket() {
 }
 
 #[test]
+fn small_movements_change_nothing_until_they_add_up() {
+    let s = Setup::new();
+    let mut terms = s.terms();
+    terms.trigger_bps = 500;
+    let id = s.create_with(&terms, BASE * 12);
+    s.price(0, 1_000);
+    assert_eq!(s.stipend.open(&id).reason, Reason::Followed);
+    s.price(1, 1_049);
+    let quiet = s.stipend.open(&id);
+    assert_eq!((quiet.amount, quiet.reason), (BASE, Reason::BelowTrigger));
+    assert_eq!(quiet.price, 1_049);
+    // 5% since the last change, although only 0.1% since the last payday.
+    s.price(2, 1_050);
+    let moved = s.stipend.open(&id);
+    assert_eq!(
+        (moved.amount, moved.reason),
+        (BASE * 105 / 100, Reason::Followed)
+    );
+    // Downwards the same rule holds: 4.8% below the last amount.
+    s.price(3, 1_000);
+    assert_eq!(s.stipend.open(&id).reason, Reason::BelowTrigger);
+}
+
+#[test]
+fn an_agreed_start_price_counts_from_the_first_payday() {
+    let s = Setup::new();
+    let mut terms = s.terms();
+    terms.start_price = 1_000;
+    let id = s.create_with(&terms, BASE * 12);
+    s.price(0, 1_060);
+    assert_eq!(s.stipend.open(&id).amount, BASE * 106 / 100);
+    assert_eq!(s.stipend.state(&id).unwrap().start_price, 1_000);
+}
+
+#[test]
+fn a_deposit_that_does_not_cover_the_notice_is_refused() {
+    let s = Setup::new();
+    let mut terms = s.terms();
+    terms.notice = 2;
+    let needed = terms.ceiling * 2 * 2;
+    assert_eq!(
+        s.stipend.try_create(&terms, &s.singles(), &(needed - 1)),
+        Err(Ok(Error::PotTooLow))
+    );
+    let id = s.create_with(&terms, needed);
+    assert_eq!(s.stipend.guaranteed(&id), Some(needed));
+}
+
+#[test]
+fn ending_a_programme_one_second_before_payday_still_pays_the_notice() {
+    let s = Setup::new();
+    let mut terms = s.terms();
+    terms.notice = 2;
+    let id = s.create_with(&terms, BASE * 12);
+    s.price(0, 1_000);
+    s.stipend.open(&id);
+    s.env.ledger().set_timestamp(day(1) - 1);
+    // 10 of 12 base amounts are left; two paydays at 150% for two people stay.
+    assert_eq!(s.stipend.close(&id), BASE * 4);
+    assert_eq!(s.stipend.close(&id), 0);
+    s.price(1, 1_100);
+    assert_eq!(s.stipend.open(&id).amount, BASE * 110 / 100);
+    s.price(2, 1_100);
+    assert_eq!(s.stipend.open(&id).amount, BASE * 110 / 100);
+    s.env.ledger().set_timestamp(day(3));
+    assert_eq!(s.stipend.try_open(&id), Err(Ok(Error::Finished)));
+    // What the notice paydays did not need goes back.
+    assert_eq!(s.stipend.close(&id), BASE * 6 - BASE * 44 / 10);
+    assert_eq!(
+        s.token.balance(&s.stipend.address),
+        BASE * 2 + BASE * 44 / 10
+    );
+}
+
+#[test]
+fn an_ending_programme_with_a_short_pot_shares_what_is_left() {
+    let s = Setup::new();
+    let mut terms = s.terms();
+    terms.notice = 2;
+    let id = s.create_with(&terms, BASE * 6);
+    for n in 0..2 {
+        s.price(n, 1_000);
+        s.stipend.open(&id);
+    }
+    s.price(2, 1_100);
+    s.stipend.close(&id); // 2 base amounts left, 2.2 needed
+    let short = s.stipend.open(&id);
+    assert_eq!((short.amount, short.reason), (BASE, Reason::PotShared));
+    s.price(3, 1_100);
+    let empty = s.stipend.open(&id);
+    assert_eq!((empty.amount, empty.reason), (0, Reason::PotShared));
+    assert_eq!(s.stipend.state(&id).unwrap().free, 0);
+}
+
+#[test]
 fn the_largest_programme_fits_in_one_transaction() {
     let s = Setup::new();
     let mut terms = s.terms();
-    terms.recipients = Vec::new(&s.env);
-    for _ in 0..MAX_RECIPIENTS {
-        terms.recipients.push_back(Address::generate(&s.env));
+    let mut people = Vec::new(&s.env);
+    for _ in 0..places::MAX_PEOPLE {
+        let address = Address::generate(&s.env);
+        people.push_back(Person { address, shares: 1 });
     }
     terms.paydays = Vec::new(&s.env);
     for n in 0..u64::from(MAX_PAYDAYS) {
         terms.paydays.push_back(day(n));
     }
+    terms.notice = 1;
     // soroban-sdk enforces mainnet's per-transaction limits in tests.
-    let id = s.stipend.create(&terms, &(BASE * 100));
+    let id = s.stipend.create(&terms, &people, &(BASE * 260));
+    for _ in people.len()..places::MAX_PLACES {
+        s.stipend.set_shares(&id, &Address::generate(&s.env), &1);
+    }
+    assert_eq!(
+        s.stipend
+            .try_set_shares(&id, &Address::generate(&s.env), &1),
+        Err(Ok(Error::TooManyPeople))
+    );
     s.price(0, 1_000);
-    s.stipend.open(&id);
-    let last = terms.recipients.last().unwrap();
-    assert_eq!(s.stipend.claim(&id, &0, &last), BASE);
+    assert_eq!(s.stipend.open(&id).shares, places::MAX_PLACES);
+    let last = people.last().unwrap();
+    assert_eq!(s.stipend.claim(&id, &0, &last.address), BASE);
+    s.stipend.close(&id);
 }

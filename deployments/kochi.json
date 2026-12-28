@@ -1,0 +1,239 @@
+{
+  "network": "testnet",
+  "dataset": "kochi",
+  "started": "2026-12-28T11:11:27.941Z",
+  "feed": {
+    "id": "CBAW3X6CM2JXMNHDAD72FOO3DUJUZV3DG4NUXLONW2SEKV5EGUQTQ4LA",
+    "deploy": "bb2cd36ca031c902c6d89a0f8e4dc1d59799713f955950f06a8db2360f5784e4",
+    "wasm": "88d2063abe8b3c405960ce784b6c2bf7bd8f3921146c9e81871862bdefc1428b"
+  },
+  "reporters": {
+    "App A": "GCYPWXIL26DKZXT6UYLWFIWVPUJ4YYIXXUNNDF3XW365ZHWL5GI5QYQ3",
+    "App B": "GDMXR56ZI6VU26JGUHNPR3FDJRXTZPAWPRGIBXGG7E5J7YENR5AGIYNF",
+    "App C": "GAA53Q5RDYUJCGG2ZNQ5MKYJA5QOWEYXXWJHSKC3ZIXRA3OHEM52LZGI"
+  },
+  "rounds": [
+    {
+      "date": "2026-07-17",
+      "basket": "38700",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "39dec87d4c167def1b4c96b1cfcbcf4845ef8c383b52f6caad54ada9ed342064",
+        "385b4ad1fa0002a866ff38a361ee1acfda163110c69bd227ab6519ca6cd602c3",
+        "118f2b6123351e0bc564e17620e056ffea9f7939457935f34b0cf33023e25498"
+      ],
+      "settle": "4c148b375353c4bf9f71ade045f856e1d22d13ef9868888112b46d681591a8dd"
+    },
+    {
+      "date": "2026-07-24",
+      "basket": "38700",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "c9a903e4d14349b390f944874e935c2753ad458cffa63eda2adf9bb9cfa26dd9",
+        "1f3a976ee39b5c05d5c17789e0eb92d6e6293a3f28ed1171734f20551d77beb2",
+        "d0d8f0c84bde3b3b2c7849f556103a140d65d3c53e1362577d4ba53e65968280"
+      ],
+      "settle": "614090dfb660f48c20d6e9c48d6eba47372103ba3422a5173ae38ec9309a9fb8"
+    },
+    {
+      "date": "2026-07-31",
+      "basket": "40550",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "4c5ab6d070c917d8f565bad73016a688ca9fdfa05629c54582d563dac538928e",
+        "ea3b31efdf83cb04f99656406d267d2a9dd04f71e34dae0f40b813e71cf774a5",
+        "c7ceac4b1338a02ed919b13bbd0096ab4a61584f6f547e64f12b319ef1ac91ab"
+      ],
+      "settle": "72036ca403e09b018c13d5ac2f840682d8f321e6ba3ab2d28a4292d778056173"
+    },
+    {
+      "date": "2026-08-07",
+      "basket": "39800",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "29736ec10f0f7e15778f9abdc03dcbda92919ffdcb016152805ac9fab5b059d8",
+        "faf7acf9a28dd8e297b8bad1982532279bca9c01e44abf1d641893513d87bda9",
+        "b1a8f186ec0601a02125669e7039508a299015d3ea96a1b2961dde58370da7e2"
+      ],
+      "settle": "20abe9eb320a2a8abf6aad5c44318e76ef10e0e908a1f05bc2a6d2366e870cd3"
+    },
+    {
+      "date": "2026-08-14",
+      "basket": "39600",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "4bb091c67995b2fc35cfa761a78da48d99aaaf30a46e96665b9dc946c8f2371f",
+        "c72b3248fe2f16632fcdc33f288415b8617b4303754710d2b6e193605f800067",
+        "75a817f5157dd2b62ef8d315a435efd8d6a7883e0a740598218b5ea025ea97fb"
+      ],
+      "settle": "afc915d772cb26eeab7878364b35a9cd330892249cbeb1a7080dd4190203796a"
+    },
+    {
+      "date": "2026-08-21",
+      "basket": "39800",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "ea94c5ed43f0ecac92cea1936c8fe83de56e869bcd991a628db1c768ea799d34",
+        "925e76e755dcc8b047c5bdf66ae2647b6d7ad7cfc3c6da80ffefbc3ff1194efc",
+        "f29b2df3615dabe47a5dffe3e9f2c3f6a2d8f2238af617c3168fdbdfe1faab63"
+      ],
+      "settle": "2dff6b0a81970159eca685e779535dfc05456630a43958a37da32a7d3e8650c3"
+    },
+    {
+      "date": "2026-08-28",
+      "basket": "39800",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "1ac42b5ea2ee82e7c3abb223d22fa1acfd5240278574c7e69260bd64d12a56f1",
+        "057cd78354c60f416dd35bfea67ed04b5eb2feb28b022e0d1c12c9b8c02cd9e1",
+        "889e0b77ec4bec356a9e821fdad53772e13f869a6684a70c19dd4bb0fe62ef20"
+      ],
+      "settle": "27c03c7c5c2bfbc81416fed702b51dae7ccec639b7d433810a6556b9a59b274c"
+    },
+    {
+      "date": "2026-09-04",
+      "basket": "39200",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "8d249e4f1222157bcd93c40aac229b9ad80189385cabf2aa4a9d2d300126f0f4",
+        "5594abe203dc6b798d0afb5ad268e0bde2ba5b292951938fc4f855fbf30fcdbc",
+        "8243cced33c7966b3052b272359a5f252d5b7033cc9c0bf33429fc2828b1465f"
+      ],
+      "settle": "f29bd2a78523b4dc0fbfe9f8c2c98804a70662f348b716d7bed9cf2ac4f6d468"
+    },
+    {
+      "date": "2026-09-11",
+      "basket": "39700",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "573e89144b8bcf6f655646b68ebf27fc01df26111fbd0c5347b91b449557f08d",
+        "6622890e5a4b04e0ed496202e78bd4afd6ef0b0ae5168ffbdbbb2f447a8f8d5f",
+        "8725ed9ab0cff5343df014370e3f06a650af3866b2269db5e183615fdda52190"
+      ],
+      "settle": "e37e581de0ee128cea200b2d5b47d1993847339e950ebb6bee8a057f4e566cc4"
+    },
+    {
+      "date": "2026-09-18",
+      "basket": "38350",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "d303b7c65ddf480e242fe5b2a695b9d8c99d1e9ddce94227ccd3f8b9503fa651",
+        "90541a41bcd1c4378e6010eedb0c6957581701fe28fe47c951b44c5c75347c69",
+        "89084e443b1b735eae6c3ccdfe997b9e2164d7cb60b0b7df0a812703f60fe56c"
+      ],
+      "settle": "9b9fadd2268d55553dbe71344b223f02cc5ea3f89cfb13442b008833276d36b1"
+    },
+    {
+      "date": "2026-09-25",
+      "basket": "39800",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "36f5a94f988ccd7edff66e67dbd12bc8977b7c04cc28cab195164ad25d86845a",
+        "cb356d6a4da6457594acbd82a32e88bfb98399dd2b4f7ce794dd1ada933e4ea0",
+        "a05be6f77b2ac7e33a40a77413fbd776d5cb25615bfc4b54dd04200056d71cda"
+      ],
+      "settle": "28d1670dc545882b0ac97c06b7e2695edb7ad898ac56224bf6f7ac9a7c3f6667"
+    },
+    {
+      "date": "2026-10-02",
+      "basket": "39800",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "e1836a5c47473c66a014051dc79527cf2548edf5223b252c94f761479709980e",
+        "0034dc17b22d7822a206aa0ea253b7bc23ebd282a4af6e86fb03c3d79a966a6e",
+        "e9b7dfa711a1024210b51aeee61e6a5b89312c0a22b93ebdf442f9a448a50ba8"
+      ],
+      "settle": "a48bc88daa6a70e7ad37f2f29505d22636d9918a90895b2067873796e2ae53ed"
+    },
+    {
+      "date": "2026-10-09",
+      "basket": "39800",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "42414973a871db92f92bbcbc9baa52fcd71f7bd9a4ff39795de77b88ae45387d",
+        "f3fa588a5c43f5008a026099f566145c4612260a8a0722b150cde113accc3041",
+        "e1563cd17378f5f3b42d87d93bc0a9773b59600eb7177ca377903a94fd789fe4"
+      ],
+      "settle": "de6a4d71376cf5c1ce63500b63eaa3b03b88ef3c933972576fd077d74ef068cb"
+    },
+    {
+      "date": "2026-10-16",
+      "basket": "39500",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "79b78dee7baa20401c6193a61611b65cb201a5197fe8c4b084d5322f69b19b87",
+        "56d52b0efabddd9967929be44a707a4ac806c30711e3b290dc2c41fe559717e3",
+        "f24eb235dfce098a8c4bffaa5cdf618d89f2816752f99ddcdefe761c0a45675a"
+      ],
+      "settle": "9cd089a92ada3259b69eae95f2c7bf283c419a1a372ff67cb21dbc0689af7a3d"
+    },
+    {
+      "date": "2026-10-23",
+      "basket": "39800",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "86af80ab4599baa558f1350c1c8f042c01579494d4812bf4ef594500625021bf",
+        "e2b099431fee68c547f5024963e96d3728f82a842416d8b4b78fec7c2b28898a",
+        "4768218fadddac6ac23a2c19b81d24380da7643a472cd03aa4affb8cd8c88306"
+      ],
+      "settle": "6ee5a6ffcc48d36d8e2a80e574cdc83aa600cde0852f94101f5ad7701c85ceff"
+    },
+    {
+      "date": "2026-10-30",
+      "basket": "39800",
+      "items": [
+        "accepted"
+      ],
+      "reports": [
+        "3bccbe1174330a0891e8ca11b314f6c3b200da314be0d8705cb489f0269ffae9",
+        "3f13bca7d0d75bde2f62947e40da1eb2e66a459492f8f978e9edbb5995f233c8",
+        "3915a17c61d09c2d1cccac45f835f2f151985992dc6b9b817370ac4728503022"
+      ],
+      "settle": "7db04095c99197bf54901383d5ccdf60e881991618b6dc6a7efbf9f27bffb1c0"
+    },
+    {
+      "date": "2026-11-06",
+      "basket": "0",
+      "items": [
+        "stale"
+      ],
+      "reports": [
+        "29283bb24cb4c6e41c4fd931776ca0c772854637cf30077f3922d7066affd110",
+        "fdc8167e9ef02599363c0718a17869ba209baf3e29a28d3d02cf4bfcd23cce2d",
+        "c8c60a009a6497adfefb1e1c32b90aa75a5c69ceaf46d39726111223371d73b2"
+      ],
+      "settle": "1e85422f24517358de49ee04c243f28b9099f4bb8d1a3deb7fa64cd15f524751"
+    }
+  ],
+  "finished": "2026-12-28T11:12:57.984Z"
+}

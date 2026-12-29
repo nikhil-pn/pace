@@ -3,9 +3,12 @@
 **A cash stipend that keeps up with food prices, on Stellar.**
 
 [Live page](https://pace.exprmnts.fun) ·
+[Video, 1:41](https://youtu.be/v9YAuDVe2Ro) ·
 [Feed contract](https://stellar.expert/explorer/testnet/contract/CBMWG4HQ4B5OWHCFELQW2YPA6C4DTJ5BFTFXHWSK37RI6EVMVZFUUH3I) ·
 [Stipend contract](https://stellar.expert/explorer/testnet/contract/CA6J2NONE4UN4LR5TZDQSVZ6HPYS23F7FL33DIQKCPBDVNGBDKLCPKIH) ·
 testnet only
+
+[![The page: the payment rises in six steps while a fixed payment stays at 3,600](docs/page.png)](https://pace.exprmnts.fun)
 
 A fixed cash payment buys less food every time prices rise. Pace is two Soroban
 contracts that fix this:
@@ -164,10 +167,9 @@ usable price comes, `open` repeats the last amount after a grace period. If the 
 low, `open` waits until someone adds money. `worst_case` tells the funder how much can never
 run short, and `guaranteed` tells everyone how much the funder cannot take back.
 
-**Keeper.** Anyone may call `open` and `claim`, so the live
-programme needs no secret key: `npm run keeper` opens what is due and pays everyone. A
-timer on our own machine runs it after every payday. If that machine stops, anyone can run the
-same command.
+**Keeper.** Anyone may call `open` and `claim`, so the live programme needs no secret key:
+`npm run keeper` opens what is due and pays everyone. A timer on our own machine runs it after
+every payday. If that machine stops, anyone can run the same command.
 
 [docs/DESIGN.md](docs/DESIGN.md) explains the choices, and [docs/ATTACKS.md](docs/ATTACKS.md)
 lists what we tried against them, including two attacks that worked on our first version.
@@ -223,5 +225,16 @@ deployments/        contract ids and every transaction hash
 
 Built during Stellar Hacks: Full Orbit (14 to 30 December 2026) with Claude Code, which
 wrote most of the code and text under our direction. [AI.md](AI.md) says what exactly.
+
+## More to read
+
+| File | For |
+| --- | --- |
+| [JUDGE.md](JUDGE.md) | Checking each statement about Pace |
+| [docs/DESIGN.md](docs/DESIGN.md) | Why it works the way it does |
+| [docs/ATTACKS.md](docs/ATTACKS.md) | What we tried to break, and what still works against it |
+| [docs/DISBURSEMENT.md](docs/DISBURSEMENT.md) | Paying through the Stellar Disbursement Platform |
+| [AGENTS.md](AGENTS.md) | Changing the code, for people and coding agents |
+| [AI.md](AI.md) | What AI wrote |
 
 MIT licence.

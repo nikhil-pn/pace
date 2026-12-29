@@ -1,5 +1,23 @@
 # Working on this repository
 
+Pace pays people an amount that follows a price feed: two Soroban contracts, scripts that
+replay and check them on Stellar testnet, and one page. Everything is testnet only.
+
+## Where things are
+
+| Path | What |
+| --- | --- |
+| `contracts/feed/src/lib.rs` | Reports, median, refusals, SEP-40 reads |
+| `contracts/stipend/src/lib.rs` | Programmes, paydays, claims, closing |
+| `contracts/stipend/src/amount.rs` | How much a payday pays: trigger, step, floor, ceiling |
+| `contracts/stipend/src/places.rs` | Households, shares and what is promised to them |
+| `lib/compute.mjs` | The same arithmetic in JavaScript, used to check the chain |
+| `lib/stellar.mjs` | All network calls, with retries |
+| `lib/live.mjs` | The live programme: opening and paying what is due |
+| `cli/` | One small file for each `npm run` command |
+| `web/` | The page. `npm run page` serves it at http://localhost:4173 |
+| `deployments/` | Recorded contract ids and transactions, written by the scripts |
+
 ## Run
 
 - Needs Node 22.12 or newer. No environment variables, no keys, no wallet.
@@ -24,4 +42,9 @@
 - `lib/` runs in Node and in the browser: no file access there.
 - Prices are integers in cents. Money has 7 decimals. Percentages are basis points.
 - Do not edit files in `deployments/` by hand.
+- A deployed contract cannot be changed. A new one gets a new id, so update the ids in
+  `README.md` and `JUDGE.md` too.
+- Keep README, JUDGE.md and the page in step with what the scripts print. State a limit
+  rather than leave it out.
+- Never commit `.keys/`: the scripts keep their throwaway testnet keys there.
 - Read `docs/DESIGN.md` and `docs/ATTACKS.md` before changing how money or prices move.

@@ -5,6 +5,8 @@ wallet, key or account: Node 22.12 or newer is enough.
 
 ## In a browser
 
+The [video](https://youtu.be/v9YAuDVe2Ro) shows the idea and the page in 1 minute 41 seconds.
+
 <https://pace.exprmnts.fun>
 
 - "Create and pay" runs two paydays of a new programme from your browser, at live exchange

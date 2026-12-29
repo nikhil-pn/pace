@@ -7,6 +7,7 @@ Pace was built during Stellar Hacks: Full Orbit (14 to 30 December 2026) with Cl
 | Choosing the problem, the name and the direction, and deciding what to publish | Us |
 | Contracts, scripts, page, tests and most of this text | Written by Claude Code under our direction |
 | Finding the attacks in [docs/ATTACKS.md](docs/ATTACKS.md) | Claude Code, asked to break its own work |
+| The video | Script and edit by Claude Code, from real screens of the page. The voice is computer generated (ElevenLabs) |
 | Kochi prices | Our own log, collected before the event |
 | Ukraine prices | World Food Programme, via HDX |
 
